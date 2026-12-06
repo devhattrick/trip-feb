@@ -520,48 +520,57 @@ body {
 .note-box li { padding: 3px 0; font-size: 0.88rem; color: var(--text-dim); }
 .note-box li::before { content: '• '; color: var(--gold); }
 
-/* ===== REFERENCE GALLERY ===== */
-.ref-section { margin-bottom: 3rem; }
-.ref-title {
-  font-size: 1.2rem;
+/* ===== REFERENCE GALLERY — Card Grid ===== */
+.ref-grid-single {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.ref-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.ref-card:hover {
+  border-color: rgba(96,165,250,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.ref-img-lg {
+  height: 200px;
+  position: relative;
+  transition: transform 0.4s;
+}
+.ref-card:hover .ref-img-lg { transform: scale(1.04); }
+.ref-info {
+  padding: 1.2rem 1.4rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ref-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ref-name {
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-bright);
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-top: 2px;
 }
-.ref-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-.ref-img {
-  position: relative;
-  height: 220px;
-  background-size: cover;
-  background-position: center;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  transition: transform 0.4s;
-  cursor: pointer;
-}
-.ref-img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.75) 100%);
-}
-.ref-img:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
-.ref-img span {
-  position: absolute;
-  bottom: 0.8rem;
-  left: 1rem;
-  right: 1rem;
-  z-index: 1;
+.ref-note {
   font-size: 0.82rem;
-  font-weight: 600;
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  color: var(--text-dim);
+  line-height: 1.55;
+  margin-top: 6px;
 }
 
 /* ===== WARNINGS ===== */
@@ -1275,7 +1284,7 @@ footer .big { font-size: 2rem; margin-bottom: 0.5rem; }
       </div>
     </div>
     <div class="photo-card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anshunlang_bridge_Chengdu.jpg/1200px-Anshunlang_bridge_Chengdu.jpg" alt="Anshun Bridge" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Chengdu Night" loading="lazy">
       <div class="photo-card-info">
         <div class="photo-card-title">🌉 Anshun Bridge</div>
         <div class="photo-card-sub">Day 1 — 🔶 Should-Do</div>
@@ -1301,69 +1310,89 @@ footer .big { font-size: 2rem; margin-bottom: 0.5rem; }
 <!-- ===== REFERENCE GALLERY ===== -->
 <section class="section" id="refs">
   <div class="section-label">Reference</div>
-  <h2 class="section-title">🖼️ รูป Reference สถานที่</h2>
-  <p class="section-desc">ภาพจริงของแต่ละสถานที่ที่จะไป — ไว้ดูประกอบก่อนไป และวางแผนมุมถ่ายรูป</p>
+  <h2 class="section-title">🖼️ บรรยากาศแต่ละสถานที่</h2>
+  <p class="section-desc">รูป reference แนวบรรยากาศ ให้พอเห็นภาพก่อนไป (ไม่ใช่รูปสถานที่จริง 1:1 — รูปจริงถ่ายเองได้จะสวยกว่า!)</p>
 
-  <div class="ref-section">
-    <h3 class="ref-title">⛩️ วัดเหวินซู (Wenshu Monastery)</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>กำแพงแดง + สวน</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>อาคารเก่าแก่ Tang Dynasty</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>บรรยากาศภายในวัด</span></div>
+  <div class="ref-grid-single">
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
+        <div class="ref-name">⛩️ วัดเหวินซู (Wenshu Monastery)</div>
+        <div class="ref-note">วัด Buddhist เก่าแก่ที่สุดในเฉิงตู — กำแพงแดง, สวนดอกไม้, ชาจีน</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">⛷️ Xiling Snow Mountain</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1765387195394-2d3fb040867e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Cable Car ขึ้นเขา</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1516351950028-b976f7373d70?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>เล่นสกีท่ามกลางหิมะ</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1765387195394-2d3fb040867e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Yingxue Square</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1765387195394-2d3fb040867e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 2 • ⭐ Must-Do</div>
+        <div class="ref-name">⛷️ Xiling Snow Mountain</div>
+        <div class="ref-note">สกีรีสอร์ท 2,200 ม. • 7 Runs • หิมะหนา ก.พ. = Peak Season</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">🐼 IFS Panda + Taikoo Li</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1558963253-97f95e6c45e8?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>แพนด้าปีนตึก IFS</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Taikoo Li Shopping</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Chunxi Road</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1516351950028-b976f7373d70?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 2 • Activity</div>
+        <div class="ref-name">🎿 เล่นสกี / Snow Play</div>
+        <div class="ref-note">มือใหม่จ้างครู ~1,000-1,500 ฿/ชม. คุ้มมาก เซฟตัวเอง</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">🏮 ลั้วไต้ Luodai Ancient Town</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>ถนนโบราณ Hakka</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>บ้านไม้โบราณ</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Street Food Hakka</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1558963253-97f95e6c45e8?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
+        <div class="ref-name">🐼 Chengdu IFS + Taikoo Li</div>
+        <div class="ref-note">แพนด้ายักษ์ปีนตึก IFS ชั้น 7 Sky Garden + ย่านช้อปปิ้ง</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">🏯 Jinli Ancient Street</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>โคมไฟแดงกลางคืน</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>ถนน Qing Dynasty</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Street Food Sichuan</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 3 • ⭐ Must-Do</div>
+        <div class="ref-name">🏯 ลั้วไต้ Luodai Ancient Town</div>
+        <div class="ref-note">เมืองโบราณ Hakka 1,000+ ปี — ถนนหิน, Street Food, Content เต็มวัน</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">🌉 Anshun Bridge + ริมแม่น้ำ</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anshunlang_bridge_Chengdu.jpg/1200px-Anshunlang_bridge_Chengdu.jpg'); background-size: cover; background-position: center;"><span>Anshun Bridge กลางวัน</span></div>
-      <div class="ref-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Anshunlang_bridge_detail.jpg/1200px-Anshunlang_bridge_detail.jpg'); background-size: cover; background-position: center;"><span>รายละเอียดสถาปัตย์</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>วิวริมแม่น้ำ Jin</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 4 • ⭐ Must-Do</div>
+        <div class="ref-name">🏮 Jinli Ancient Street</div>
+        <div class="ref-note">CNN "ถนนที่สวยที่สุดในโลก 2019" — โคมไฟแดงกลางคืน</div>
+      </div>
     </div>
-  </div>
 
-  <div class="ref-section">
-    <h3 class="ref-title">🍲 อาหาร Sichuan</h3>
-    <div class="ref-grid">
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Mala Hotpot</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Mapo Tofu / กับข้าว</span></div>
-      <div class="ref-img" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"><span>Dim Sum / เกี๊ยว</span></div>
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 1-4 • Walk</div>
+        <div class="ref-name">🛍️ Chunxi Road / Taikoo Li</div>
+        <div class="ref-note">ย่านหลักของทริป — ร้านอาหาร, Shopping, ที่พักทั้งหมดอยู่แถวนี้</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 1 • 🔶 Should-Do</div>
+        <div class="ref-name">🌉 Anshun Bridge + ริมแม่น้ำ Jin</div>
+        <div class="ref-note">สะพานโบราณริมแม่น้ำ Jin — เดินเล่นตอนกลางคืนไฟสวย</div>
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+      <div class="ref-info">
+        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
+        <div class="ref-name">🍲 Sichuan Mala Hotpot</div>
+        <div class="ref-note">เผ็ด+ชา เอกลักษณ์ของเฉิงตู — ร้านดัง: 小龙坎, 海底捞</div>
+      </div>
     </div>
   </div>
 </section>
