@@ -1,1605 +1,458 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>เฉิงตู ❄️ ซีหลิงซาน — Feb 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chengdu Snow Trip 2027</title>
+<meta name="claude:search" content="A one-page travel itinerary for a 5-day, 4-night winter trip to Chengdu and two snow mountains, written in Thai. Each day has an animated illustrated banner and every time slot has a drawn icon and a link to real photos, plus flights, a per-person budget with bars, ski options, spicy Sichuan food, photo spots and copy buttons for spreadsheet CSV. Looks like an illustrated travel brochure with falling snow and a red route line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg-dark: #0a0e1a;
-  --bg-card: rgba(255,255,255,0.06);
-  --bg-card-hover: rgba(255,255,255,0.10);
-  --accent: #60a5fa;
-  --accent2: #f472b6;
-  --accent3: #34d399;
-  --gold: #fbbf24;
-  --text: #e2e8f0;
-  --text-dim: #94a3b8;
-  --text-bright: #ffffff;
-  --must: #f43f5e;
-  --should: #f59e0b;
-  --nice: #22d3ee;
-  --radius: 20px;
-  --radius-sm: 12px;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Noto Sans Thai', sans-serif;
-  background: var(--bg-dark);
-  color: var(--text);
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-/* ===== HERO ===== */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop') center/cover no-repeat;
-  filter: brightness(0.35) saturate(1.2);
-  z-index: 0;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, var(--bg-dark) 100%);
-  z-index: 1;
-}
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 800px;
-  padding: 2rem;
-}
-.hero-badge {
-  display: inline-block;
-  background: rgba(96,165,250,0.2);
-  border: 1px solid rgba(96,165,250,0.4);
-  color: var(--accent);
-  padding: 6px 20px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-bottom: 1.5rem;
-  backdrop-filter: blur(10px);
-}
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  font-weight: 700;
-  color: var(--text-bright);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
-}
-.hero h1 span { color: var(--accent); }
-.hero-sub {
-  font-size: 1.15rem;
-  color: var(--text-dim);
-  margin-bottom: 2rem;
-  font-weight: 300;
-}
-.hero-stats {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-.hero-stat { text-align: center; }
-.hero-stat-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--text-bright);
-}
-.hero-stat-label {
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, var(--accent), #818cf8);
-  color: #fff;
-  padding: 14px 36px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: transform 0.3s, box-shadow 0.3s;
-  box-shadow: 0 4px 25px rgba(96,165,250,0.4);
-}
-.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 35px rgba(96,165,250,0.5); }
-.scroll-hint {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  animation: bounce 2s infinite;
-  color: var(--text-dim);
-  font-size: 1.5rem;
-}
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(10px); }
-}
-
-/* ===== SECTIONS ===== */
-.section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 5rem 1.5rem;
-}
-.section-label {
-  display: inline-block;
-  background: rgba(96,165,250,0.15);
-  color: var(--accent);
-  padding: 4px 16px;
-  border-radius: 50px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
-  color: var(--text-bright);
-  margin-bottom: 0.5rem;
-}
-.section-desc {
-  color: var(--text-dim);
-  font-size: 1.05rem;
-  max-width: 700px;
-  margin-bottom: 3rem;
-}
-
-/* ===== TRIP INFO CARDS ===== */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.2rem;
-  margin-bottom: 3rem;
-}
-.info-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-sm);
-  padding: 1.5rem;
-  backdrop-filter: blur(10px);
-  transition: background 0.3s;
-}
-.info-card:hover { background: var(--bg-card-hover); }
-.info-card-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
-.info-card-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
-.info-card-value { font-size: 1.1rem; font-weight: 600; color: var(--text-bright); margin-top: 4px; }
-
-/* ===== DATE OPTIONS ===== */
-.date-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-@media (max-width: 600px) { .date-options { grid-template-columns: 1fr; } }
-.date-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-}
-.date-card.recommended {
-  border-color: rgba(96,165,250,0.4);
-  background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(129,140,248,0.05));
-}
-.date-card.recommended::after {
-  content: '✨ แนะนำ';
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: linear-gradient(135deg, var(--accent), #818cf8);
-  color: #fff;
-  padding: 4px 14px;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.date-card h3 { font-size: 1.3rem; font-weight: 700; color: var(--text-bright); margin-bottom: 0.3rem; }
-.date-card .dates { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 1rem; }
-.date-card ul { list-style: none; }
-.date-card li { padding: 6px 0; color: var(--text-dim); font-size: 0.9rem; }
-.date-card li::before { content: '✓ '; color: var(--accent3); font-weight: 700; }
-
-/* ===== PRIORITY LEGEND ===== */
-.legend {
-  display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-  padding: 1.2rem 1.5rem;
-  background: var(--bg-card);
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
-.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-.legend-dot.must { background: var(--must); box-shadow: 0 0 10px var(--must); }
-.legend-dot.should { background: var(--should); box-shadow: 0 0 10px var(--should); }
-.legend-dot.nice { background: var(--nice); box-shadow: 0 0 10px var(--nice); }
-
-/* ===== DAY SECTIONS ===== */
-.day { margin-bottom: 4rem; }
-.day-header {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  margin-bottom: 2rem;
-}
-.day-num {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, var(--accent), #818cf8);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-}
-.day-title { font-size: 1.5rem; font-weight: 700; color: var(--text-bright); }
-.day-subtitle { font-size: 0.9rem; color: var(--text-dim); }
-
-/* ===== TIMELINE ===== */
-.timeline {
-  position: relative;
-  padding-left: 3rem;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 11px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--accent) 0%, rgba(96,165,250,0.1) 100%);
-}
-.tl-item {
-  position: relative;
-  margin-bottom: 1.2rem;
-  padding: 1.2rem 1.5rem;
-  background: var(--bg-card);
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255,255,255,0.06);
-  transition: all 0.3s;
-}
-.tl-item:hover {
-  background: var(--bg-card-hover);
-  transform: translateX(4px);
-  border-color: rgba(255,255,255,0.12);
-}
-.tl-item::before {
-  content: '';
-  position: absolute;
-  left: -2.37rem;
-  top: 1.5rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg-dark);
-}
-.tl-item.must::before { background: var(--must); box-shadow: 0 0 8px var(--must); }
-.tl-item.should::before { background: var(--should); box-shadow: 0 0 8px var(--should); }
-.tl-item.nice::before { background: var(--nice); box-shadow: 0 0 8px var(--nice); }
-
-.tl-time { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; letter-spacing: 0.5px; }
-.tl-title { font-size: 1.05rem; font-weight: 700; color: var(--text-bright); margin-top: 2px; }
-.tl-desc { font-size: 0.88rem; color: var(--text-dim); margin-top: 4px; }
-.tl-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  padding: 2px 10px;
-  border-radius: 50px;
-  font-weight: 600;
-  margin-top: 6px;
-}
-.tl-tag.must { background: rgba(244,63,94,0.15); color: var(--must); }
-.tl-tag.should { background: rgba(245,158,11,0.15); color: var(--should); }
-.tl-tag.nice { background: rgba(34,211,238,0.15); color: var(--nice); }
-
-/* ===== IMAGE BREAK ===== */
-.img-break {
-  width: 100%;
-  height: 400px;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  margin: 2rem 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.img-break::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(10,14,26,0.8) 100%);
-}
-.img-caption {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  z-index: 1;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-}
-
-/* ===== HOTEL SECTION ===== */
-.hotel-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-.hotel-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: all 0.3s;
-}
-.hotel-card:hover {
-  border-color: rgba(96,165,250,0.3);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-}
-.hotel-card.pick {
-  border-color: rgba(251,191,36,0.4);
-  background: linear-gradient(135deg, rgba(251,191,36,0.06), rgba(96,165,250,0.04));
-}
-.hotel-img {
-  height: 180px;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-.hotel-rank {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: rgba(0,0,0,0.6);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  padding: 4px 14px;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.hotel-pick-badge {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: linear-gradient(135deg, var(--gold), #f59e0b);
-  color: #000;
-  padding: 4px 14px;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.hotel-body { padding: 1.5rem; }
-.hotel-name { font-size: 1.15rem; font-weight: 700; color: var(--text-bright); margin-bottom: 0.3rem; }
-.hotel-loc { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem; }
-.hotel-features { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.hotel-feat {
-  background: rgba(255,255,255,0.06);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-.hotel-price { display: flex; align-items: baseline; gap: 6px; }
-.hotel-price-num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
-.hotel-price-unit { font-size: 0.8rem; color: var(--text-dim); }
-.hotel-note { font-size: 0.78rem; color: var(--accent3); margin-top: 6px; }
-
-/* ===== BUDGET TABLE ===== */
-.budget-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.budget-table th, .budget-table td { padding: 1rem 1.2rem; text-align: left; }
-.budget-table thead th {
-  background: rgba(96,165,250,0.1);
-  color: var(--accent);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-}
-.budget-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
-.budget-table tbody tr:hover { background: rgba(255,255,255,0.03); }
-.budget-table tbody td { font-size: 0.95rem; }
-.budget-table tfoot td {
-  background: rgba(96,165,250,0.08);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text-bright);
-}
-.price-highlight { color: var(--accent); font-weight: 700; }
-
-/* ===== PHOTO SPOTS ===== */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
-.photo-card {
-  position: relative;
-  height: 280px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  cursor: pointer;
-}
-.photo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s;
-}
-.photo-card:hover img { transform: scale(1.08); }
-.photo-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75) 100%);
-}
-.photo-card-info { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; z-index: 1; }
-.photo-card-title { font-size: 1rem; font-weight: 700; color: #fff; }
-.photo-card-sub { font-size: 0.78rem; color: rgba(255,255,255,0.7); }
-
-/* ===== STAY SCHEDULE ===== */
-.stay-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
-}
-@media (max-width: 700px) { .stay-grid { grid-template-columns: 1fr 1fr; } }
-.stay-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-sm);
-  padding: 1.2rem;
-  text-align: center;
-}
-.stay-night { font-size: 0.75rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-.stay-hotel { font-size: 0.95rem; font-weight: 600; color: var(--text-bright); margin-top: 6px; }
-.stay-loc { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
-
-/* ===== NOTES ===== */
-.note-box {
-  background: rgba(251,191,36,0.08);
-  border: 1px solid rgba(251,191,36,0.2);
-  border-radius: var(--radius-sm);
-  padding: 1.5rem;
-  margin-top: 2rem;
-}
-.note-box h4 { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.5rem; }
-.note-box p { color: var(--text-dim); font-size: 0.88rem; }
-.note-box ul { list-style: none; margin-top: 0.5rem; }
-.note-box li { padding: 3px 0; font-size: 0.88rem; color: var(--text-dim); }
-.note-box li::before { content: '• '; color: var(--gold); }
-
-/* ===== REFERENCE GALLERY — Card Grid ===== */
-.ref-grid-single {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-.ref-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-.ref-card:hover {
-  border-color: rgba(96,165,250,0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-}
-.ref-img-lg {
-  height: 200px;
-  position: relative;
-  transition: transform 0.4s;
-}
-.ref-card:hover .ref-img-lg { transform: scale(1.04); }
-.ref-info {
-  padding: 1.2rem 1.4rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.ref-cat {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.ref-name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-bright);
-  margin-top: 2px;
-}
-.ref-note {
-  font-size: 0.82rem;
-  color: var(--text-dim);
-  line-height: 1.55;
-  margin-top: 6px;
-}
-
-/* ===== WARNINGS ===== */
-.warn-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.2rem;
-}
-.warn-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-sm);
-  padding: 1.5rem;
-  transition: all 0.3s;
-}
-.warn-card:hover {
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-.warn-card.critical {
-  border-color: rgba(244,63,94,0.3);
-  background: linear-gradient(135deg, rgba(244,63,94,0.06), rgba(255,255,255,0.03));
-}
-.warn-icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-.warn-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-bright);
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.warn-card.critical .warn-title { color: #fca5a5; }
-.warn-card ul { list-style: none; }
-.warn-card li {
-  padding: 5px 0;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  padding-left: 14px;
-  position: relative;
-}
-.warn-card li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 700;
-}
-.warn-card.critical li::before { color: var(--must); }
-.warn-card strong { color: var(--text-bright); font-weight: 600; }
-
-/* ===== FOOTER ===== */
-footer {
-  text-align: center;
-  padding: 4rem 1.5rem 2rem;
-  color: var(--text-dim);
-  font-size: 0.8rem;
-}
-footer .big { font-size: 2rem; margin-bottom: 0.5rem; }
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 600px) {
-  .section { padding: 3rem 1rem; }
-  .timeline { padding-left: 2rem; }
-  .tl-item::before { left: -1.37rem; }
-  .hero-stats { gap: 1rem; }
-  .hotel-grid { grid-template-columns: 1fr; }
-  .stay-grid { grid-template-columns: 1fr 1fr; }
-}
-
-/* ===== GRADIENT SCENE ENHANCEMENTS ===== */
-.img-break {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.img-break::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);
-  pointer-events: none;
-}
-.img-break .scene-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -60%);
-  font-size: 7rem;
-  opacity: 0.85;
-  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
-  z-index: 1;
-}
-.hotel-img, .ref-img, .photo-card {
-  position: relative;
-  overflow: hidden;
-}
-.hotel-img::before, .ref-img::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12) 0%, transparent 60%),
-    radial-gradient(circle at 70% 80%, rgba(0,0,0,0.2) 0%, transparent 50%);
-  pointer-events: none;
-}
-.hero::before {
-  background-image: 
-    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(255,255,255,0.05) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, transparent 0%, rgba(10,14,26,0.3) 100%);
-}
+/* VOICE everyday travel brochure, warm and clear, a little playful
+   IDEA a printed Sichuan winter tour booklet: a red route over snow peaks, one painted scene per day
+   PICTURE layered snowy mountains with falling snow; an animated scene banner on every day; a drawn icon per time slot
+   COLOUR snow white ground, ink, chili red route, ice blue, pine green
+   TYPE Prompt (display) + IBM Plex Sans Thai (text)
+   LAYOUT hero scene full width, title in the sky; route strip under; day cards with banner then hanging times */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1620);--ink:light-dark(#18202b,#eef3f7);--mut:light-dark(#566271,#a9b6c3);--red:light-dark(#d7263d,#ff5a6e);--ice:light-dark(#e3f2fb,#152739);--pine:light-dark(#2f5d50,#7fc2ad);--line:light-dark(#dde5ec,#26384a);--card:light-dark(#f5f9fc,#132130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);margin:0 0 20px;max-width:68ch}
+.nw{white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 48 48"><path fill="currentColor" d="M5 27l13-3 10-15h4l-4 15 9-2 4-5h3l-2 7 2 7h-3l-4-5-9-2 4 15h-4L18 24 5 21z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="32" rx="8" fill="currentColor"/><rect x="15" y="10" width="18" height="10" rx="2" fill="var(--bg)"/><circle cx="17" cy="28" r="2.6" fill="var(--bg)"/><circle cx="31" cy="28" r="2.6" fill="var(--bg)"/><path d="M15 36l-5 8M33 36l5 8M12 42h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 48 48"><path fill="currentColor" d="M5 32V21c0-2 1-4 3-5l6-4h19c3 0 5 1 6 3l5 7v10z"/><path fill="var(--bg)" d="M12 15h8v6h-11zM23 15h8v6h-8zM34 15l4 6h-4z"/><circle cx="14" cy="33" r="4.5" fill="currentColor" stroke="var(--bg)" stroke-width="2"/><circle cx="35" cy="33" r="4.5" fill="currentColor" stroke="var(--bg)" stroke-width="2"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 48 48"><path fill="currentColor" d="M3 19Q24 5 45 19l-3 3Q24 12 6 22z"/><rect x="10" y="22" width="28" height="18" fill="currentColor"/><rect x="20" y="28" width="8" height="12" rx="4" fill="var(--bg)"/><rect x="6" y="40" width="36" height="3" fill="currentColor"/></symbol>
+  <symbol id="i-food" viewBox="0 0 48 48"><path fill="currentColor" d="M5 24h38c0 9-8 16-19 16S5 33 5 24z"/><path d="M17 19c-3-3 3-5 0-9M25 19c-3-3 3-5 0-9M33 19c-3-3 3-5 0-9" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-hotpot" viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="currentColor"/><path d="M24 12a15 15 0 0 1 0 30z" fill="var(--bg)" opacity=".55"/><rect x="3" y="24" width="6" height="4" rx="2" fill="currentColor"/><rect x="39" y="24" width="6" height="4" rx="2" fill="currentColor"/><path d="M24 12v30" stroke="var(--bg)" stroke-width="2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 48 48"><path fill="currentColor" d="M5 36V13h4v11h13v-7h16a5 5 0 0 1 5 5v14h-4v-5H9v5z"/><circle cx="14" cy="19" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-dress" viewBox="0 0 48 48"><path fill="currentColor" d="M18 5h12l3 6 10 6-4 7-6-3v23H15V21l-6 3-4-7 10-6z"/><rect x="15" y="24" width="18" height="4" fill="var(--bg)"/><path d="M24 5l-4 9 4 10 4-10z" fill="var(--bg)" opacity=".5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="25" rx="5" fill="currentColor"/><rect x="17" y="9" width="14" height="7" rx="2" fill="currentColor"/><circle cx="24" cy="26.5" r="8" fill="var(--bg)"/><circle cx="24" cy="26.5" r="4.5" fill="currentColor"/></symbol>
+  <symbol id="i-bridge" viewBox="0 0 48 48"><path fill="currentColor" d="M2 20Q24 8 46 20v3H2z"/><rect x="5" y="23" width="3" height="10" fill="currentColor"/><rect x="40" y="23" width="3" height="10" fill="currentColor"/><rect x="22.5" y="23" width="3" height="10" fill="currentColor"/><rect x="2" y="32" width="44" height="4" fill="currentColor"/><path d="M4 42q5-3 10 0t10 0 10 0 10 0" stroke="currentColor" fill="none" stroke-width="2.4"/></symbol>
+  <symbol id="i-river" viewBox="0 0 48 48"><path d="M3 14q6-4 12 0t12 0 12 0 6 0M3 24q6-4 12 0t12 0 12 0 6 0M3 34q6-4 12 0t12 0 12 0 6 0" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M18 22l10-4 6 6-10 4z" fill="currentColor"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 48 48"><path d="M3 12L45 4" stroke="currentColor" stroke-width="2.4"/><path d="M24 8v8" stroke="currentColor" stroke-width="2.4"/><rect x="13" y="16" width="22" height="20" rx="5" fill="currentColor"/><rect x="16" y="20" width="7" height="7" rx="1.5" fill="var(--bg)"/><rect x="25" y="20" width="7" height="7" rx="1.5" fill="var(--bg)"/><path d="M4 44l12-8 8 5 10-9 10 12z" fill="currentColor" opacity=".45"/></symbol>
+  <symbol id="i-ski" viewBox="0 0 48 48"><circle cx="30" cy="8" r="4.5" fill="currentColor"/><path d="M28 14l-9 6 5 6-6 9M28 14l4 9 7 3" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 36l30 8M10 31l32 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M24 4v40M7 14l34 20M7 34l34-20"/><path d="M19 7l5 5 5-5M19 41l5-5 5 5M6 20l7-1-3-7M42 28l-7 1 3 7M6 28l7 1-3 7M42 20l-7-1 3-7"/></g></symbol>
+  <symbol id="i-frost" viewBox="0 0 48 48"><path fill="currentColor" d="M24 3l9 13h-5l9 12h-6l9 12H8l9-12h-6l9-12h-5z"/><path d="M20 16h8M17 28h14" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/><rect x="21.5" y="40" width="5" height="6" fill="currentColor"/></symbol>
+  <symbol id="i-lake" viewBox="0 0 48 48"><path fill="currentColor" d="M3 30l12-18 8 10 7-8 15 16z"/><path fill="var(--bg)" d="M12 16.5l3-4.5 4 5-3 2zM27 17l3-3 4 5-4 1z" opacity=".8"/><path d="M5 36q5-3 10 0t10 0 10 0 8 0M9 42q5-3 10 0t10 0 10 0" stroke="currentColor" fill="none" stroke-width="2.4"/></symbol>
+  <symbol id="i-mall" viewBox="0 0 48 48"><rect x="14" y="10" width="24" height="34" rx="2" fill="currentColor"/><g fill="var(--bg)"><rect x="18" y="15" width="5" height="5"/><rect x="29" y="15" width="5" height="5"/><rect x="18" y="24" width="5" height="5"/><rect x="29" y="24" width="5" height="5"/><rect x="22" y="35" width="8" height="9"/></g><circle cx="12" cy="13" r="8" fill="var(--bg)" stroke="currentColor" stroke-width="2.4"/><circle cx="6.5" cy="7" r="3" fill="currentColor"/><circle cx="17.5" cy="7" r="3" fill="currentColor"/><circle cx="9.5" cy="13" r="2" fill="currentColor"/><circle cx="14.5" cy="13" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-house" viewBox="0 0 48 48"><path fill="currentColor" d="M4 22v11c0 5 9 9 20 9s20-4 20-9V22z"/><ellipse cx="24" cy="21" rx="21" ry="8.5" fill="currentColor"/><ellipse cx="24" cy="21" rx="11" ry="4" fill="var(--bg)"/><g fill="var(--bg)"><rect x="9" y="30" width="3" height="4"/><rect x="17" y="32" width="3" height="4"/><rect x="28" y="32" width="3" height="4"/><rect x="36" y="30" width="3" height="4"/></g></symbol>
+</svg>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">❄️ WINTER TRIP 2027</div>
-    <h1>Chengdu &<br><span>Xiling Snow Mountain</span></h1>
-    <p class="hero-sub">เฉิงตู × ซีหลิงซาน — สกี ไหว้พระ หม้อไฟ ถ่ายรูป ทำ Content</p>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-num">5</div>
-        <div class="hero-stat-label">วัน 4 คืน</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">4+1</div>
-        <div class="hero-stat-label">ผู้ใหญ่ + เด็ก</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">~10,500</div>
-        <div class="hero-stat-label">บาท / คน *</div>
-      </div>
-    </div>
-    <a href="#plan" class="hero-cta">ดูแผนเที่ยว ↓</a>
+<style>
+.hero{position:relative;background:linear-gradient(light-dark(#cfe6f4,#0f2236),var(--bg));overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(240px,36vw,420px)}
+.htxt{position:absolute;inset:0 auto auto 0;padding:clamp(22px,4vw,52px) max(5vw,16px);max-width:680px;animation:rise .8s ease both}
+.htxt h1{font-size:clamp(34px,5.4vw,60px)}
+.htxt p{margin:10px 0 0;font-size:clamp(15px,1.6vw,18px);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;white-space:nowrap;box-shadow:0 2px 0 var(--line)}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(420px)}}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-40px;padding:0 max(5vw,16px) 10px}
+.route svg{position:absolute;left:calc(max(5vw,16px) + 10%);right:calc(max(5vw,16px) + 10%);top:14px;width:calc(100% - 2*max(5vw,16px) - 20%);height:6px;overflow:visible}
+.route line{stroke:var(--red);stroke-width:3;stroke-dasharray:8 8;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+.stop{text-align:center;position:relative;text-decoration:none;color:inherit;animation:rise .6s ease both}
+.stop:nth-child(3){animation-delay:.1s}.stop:nth-child(4){animation-delay:.2s}.stop:nth-child(5){animation-delay:.3s}.stop:nth-child(6){animation-delay:.4s}
+.dot{width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 14px Prompt,sans-serif;border:3px solid var(--bg);transition:transform .2s}
+.stop:hover .dot{transform:scale(1.15)}
+.stop.snow .dot{background:var(--pine)}
+.stop b{display:block;font-size:14px;line-height:1.3}
+.stop small{color:var(--mut);font-size:13px}
+@media(max-width:600px){.htxt{position:relative;padding-bottom:0}.hero svg{height:180px;margin-top:-40px}.stop b{font-size:13px}.stop small{display:none}}
+</style>
+<header class="hero">
+  <div class="htxt">
+    <h1>เฉินตู + หิมะ 2 ภูเขา</h1>
+    <p>5 วัน 4 คืน · 15–19 Feb 2027 · ผู้ใหญ่ 4 + เด็ก 2 ขวบ 1</p>
+    <div class="chips"><span class="chip">❄ Xiling + Wawu</span><span class="chip">งบ ≈ 18,400 ฿/คน</span><span class="chip">โรงแรมเฉินตูเป็นฐาน ย้ายแค่คืนเดียว</span><span class="chip">ไม่รีบ แต่งตัว 1 ชม./วัน</span></div>
   </div>
-  <div class="scroll-hint">↓</div>
-</section>
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8c9"/><stop offset="1" stop-color="#c9dbe7"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f8f"/><stop offset="1" stop-color="#8aa6b5"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5d50"/><stop offset="1" stop-color="#22463c"/></linearGradient>
+    </defs>
+    <circle cx="1010" cy="110" r="46" fill="#fff6dc" opacity=".9"/>
+    <path d="M0 290 L120 200 L210 250 L330 140 L430 240 L560 170 L660 230 L800 110 L900 220 L1010 160 L1120 230 L1200 190 V420 H0Z" fill="url(#m1)" opacity=".75"/>
+    <path d="M800 110 L768 152 L790 146 L805 162 L822 143 L842 156Z M330 140 L304 172 L322 167 L338 180 L354 166Z M1010 160 L988 190 L1007 184 L1022 196 L1037 182Z M560 170 L540 196 L556 191 L570 202 L583 190Z" fill="#fff"/>
+    <path d="M0 330 L140 240 L240 290 L380 200 L500 290 L640 220 L760 300 L900 210 L1040 280 L1200 230 V420 H0Z" fill="url(#m2)"/>
+    <path d="M380 200 L350 236 L372 229 L390 245 L410 227Z M900 210 L870 245 L893 238 L912 254 L931 236Z M640 220 L617 249 L636 243 L652 255 L668 241Z M140 240 L118 266 L136 261 L150 272 L164 259Z" fill="#fff"/>
+    <path d="M0 365 L160 315 L300 355 L460 305 L620 365 L780 320 L940 355 L1080 315 L1200 345 V420 H0Z" fill="url(#m3)"/>
+    <g fill="#1b3a32" id="trees"></g>
+    <g fill="#fff" id="flakes"></g>
+    <path d="M0 400 C300 380 900 385 1200 400 V420 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+<nav class="route" aria-label="เส้นทาง">
+  <svg preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="3" x2="100%" y2="3"/></svg>
+  <a class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>วัด + สะพาน</small></a>
+  <a class="stop" href="#d2"><span class="dot">2</span><b>ตูเจียงเยี่ยน</b><small>ไปเช้าเย็นกลับ</small></a>
+  <a class="stop snow" href="#d3"><span class="dot">3</span><b>Xiling ❄</b><small>→ ค้าง Wawu</small></a>
+  <a class="stop snow" href="#d4"><span class="dot">4</span><b>Wawu ❄</b><small>→ เฉินตู</small></a>
+  <a class="stop" href="#d5"><span class="dot">5</span><b>IFS + Luodai</b><small>บินกลับ 22:05</small></a>
+</nav>
 
-<!-- ===== TRIP OVERVIEW ===== -->
-<section class="section" id="plan">
-  <div class="section-label">Overview</div>
-  <h2 class="section-title">ภาพรวมทริป</h2>
-  <p class="section-desc">ทริปสำหรับกลุ่มเพื่อน 4 คน (อายุ 23-28) + เด็ก 2 ขวบ 1 คน — เน้นทำ Content ถ่ายรูป กิน เที่ยว เล่นหิมะ</p>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="info-card-icon">👥</div>
-      <div class="info-card-label">ผู้เดินทาง</div>
-      <div class="info-card-value">ผู้ใหญ่ 4 + เด็ก 2 ขวบ 1</div>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">📍</div>
-      <div class="info-card-label">จุดหมาย</div>
-      <div class="info-card-value">เฉิงตู, ซีหลิงซาน</div>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">🏨</div>
-      <div class="info-card-label">ที่พัก</div>
-      <div class="info-card-value">งบไม่เกิน 3,000 ฿/ห้อง/คืน</div>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">🎯</div>
-      <div class="info-card-label">จุดประสงค์</div>
-      <div class="info-card-value">Content / ถ่ายรูป / เล่นสกี</div>
-    </div>
+<style>
+.flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pass{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden;animation:rise .6s ease both}
+.pass::after{content:"";position:absolute;right:-14px;top:50%;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);transform:translateY(-50%)}
+.pass .lbl{grid-column:1/-1;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:14px}
+.pass .t{font:700 clamp(26px,3vw,34px)/1 Prompt,sans-serif}
+.pass .c{font-size:14px;color:var(--mut)}
+.pass .ar{color:var(--red);font-size:24px}
+.pass .r{text-align:right;padding-right:14px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+</style>
+<section class="band" id="flights"><div class="wrap">
+  <h2>ไฟลต์</h2>
+  <p class="lead">ราคาไป-กลับ <b class="nw">฿13,183</b> ต่อคน (ไม่รวมในงบเที่ยว) · น้อง 2 ขวบต้องซื้อตั๋วเด็กแบบมีที่นั่ง</p>
+  <div class="flights">
+    <div class="pass"><div class="lbl"><span>ขาไป · Mon 15 Feb</span><span>Sichuan Airlines 3U3938</span></div>
+      <div><div class="t">01:10</div><div class="c">BKK</div></div><div class="ar">✈</div><div class="r"><div class="t">05:10</div><div class="c">TFU T1</div></div></div>
+    <div class="pass"><div class="lbl"><span>ขากลับ · Fri 19 Feb</span><span>China Eastern MU7221</span></div>
+      <div><div class="t">22:05</div><div class="c">TFU T1</div></div><div class="ar">✈</div><div class="r"><div class="t">00:25</div><div class="c">BKK · 20 Feb</div></div></div>
   </div>
+  <p class="note">ออกจากบ้านคืนวันอาทิตย์ 14 Feb · ถึงไทย 00:25 คืนวันศุกร์ เตรียมรถกลับบ้านไว้ · ถือขึ้นเครื่อง 8 kg + โหลด 23 kg ต่อคน · ยกเลิกเริ่ม ฿3,000 เปลี่ยนเริ่ม ฿1,500</p>
+</div></section>
 
-  <!-- Date Options -->
-  <h3 style="color:var(--text-bright); font-size:1.3rem; margin-bottom:1rem;">📅 เลือกวันเดินทาง</h3>
-  <div class="date-options">
-    <div class="date-card recommended">
-      <h3>Option A</h3>
-      <div class="dates">15 – 19 ก.พ. 2027</div>
-      <ul>
-        <li>วันอาทิตย์ – พฤหัสบดี</li>
-        <li>Weekday ตลอด — คนน้อย</li>
-        <li>ค่าที่พัก + สกีถูกกว่า</li>
-        <li>ลั้วไต้วันพุธ ไม่แน่น</li>
-      </ul>
-    </div>
-    <div class="date-card">
-      <h3>Option B</h3>
-      <div class="dates">24 – 28 ก.พ. 2027</div>
-      <ul>
-        <li>วันอังคาร – เสาร์</li>
-        <li>ท้ายทริปเป็น Weekend</li>
-        <li>ลั้วไต้วันเสาร์อาจแน่น</li>
-        <li>ที่พักศุกร์-เสาร์อาจแพงขึ้น</li>
-      </ul>
-    </div>
-  </div>
+<style>
+.days{display:grid;gap:26px}
+.day{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg);animation:rise .7s ease both}
+.ban{position:relative;height:clamp(130px,17vw,190px);overflow:hidden}
+.ban svg{position:absolute;inset:0;width:100%;height:100%}
+.ban .tag{position:absolute;left:16px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ban h3{font-size:clamp(19px,2.4vw,25px);background:rgba(255,255,255,.92);color:#18202b;padding:6px 14px;border-radius:12px}
+.ban .dt{font-size:14px;background:rgba(24,32,43,.78);color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ban .stay{position:absolute;right:14px;top:12px;font-size:14px;background:rgba(255,255,255,.92);color:#18202b;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.sched{list-style:none;margin:0;padding:4px 18px 12px}
+.sched li{display:grid;grid-template-columns:4.2em 52px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched .tm{font:700 18px Prompt,sans-serif;color:var(--red);white-space:nowrap;padding-top:12px}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;transition:transform .2s}
+.sched li:hover .ic{transform:rotate(-6deg) scale(1.06)}
+.ic svg{width:30px;height:30px}
+.ic.mv{background:color-mix(in srgb,var(--mut) 14%,var(--bg));color:var(--mut)}
+.ic.ct{background:color-mix(in srgb,var(--red) 13%,var(--bg));color:var(--red)}
+.ic.nt{background:color-mix(in srgb,#2b8fc4 15%,var(--bg));color:light-dark(#1f78a8,#7cc6ee)}
+.ic.sn{background:color-mix(in srgb,var(--pine) 16%,var(--bg));color:var(--pine)}
+.ic.fd{background:color-mix(in srgb,#e8590c 14%,var(--bg));color:light-dark(#c4470a,#ff9a5c)}
+.sched .tx{padding-top:4px}
+.sched .nt{display:block;font-size:14px;color:var(--mut)}
+.ph{display:inline-flex;align-items:center;min-height:34px;margin-top:6px;padding:0 13px;border-radius:999px;border:1px solid var(--line);color:var(--red);font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.ph:hover{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.ph:focus-visible,.stop:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.planb{margin:0 18px 16px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:14px}
+.pic{display:block;width:100%;max-width:440px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-top:10px;background:var(--line);animation:rise .6s ease both}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.25}to{opacity:.75}}
+.flow{stroke-dasharray:18 14;animation:flow 2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.skier{animation:skier 7s ease-in-out infinite}
+@keyframes skier{0%{transform:translate(0,0)}100%{transform:translate(520px,70px)}}
+.gond{animation:gond 9s ease-in-out infinite alternate}
+@keyframes gond{from{transform:translate(0,0)}to{transform:translate(400px,-112px)}}
+.fly{animation:fly 8s ease-in infinite}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(260px,-120px);opacity:0}}
+.drift{animation:fall linear infinite}
+@media(max-width:600px){.sched li{grid-template-columns:3.6em 44px minmax(0,1fr);gap:10px}.ic{width:44px;height:44px;border-radius:12px}.ic svg{width:26px;height:26px}.sched .tm{font-size:16px;padding-top:9px}.ban .stay{display:none}}
+</style>
+<section class="band" id="plan" style="background:var(--card)"><div class="wrap">
+  <h2>แผนรายวัน</h2>
+  <p class="lead">ทุกวันเริ่มประมาณ 09:00–10:00 มีเวลาแต่งตัว 1 ชม. ยกเว้น Day 1 ที่เครื่องลงตี 5 · Day 3 ออก 08:30 เพราะขับไกล · Day 5 ไฟลต์ 22:05 เที่ยวได้เต็มวันแบบไม่รีบ · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
+  <div class="days" id="days"></div>
+</div></section>
 
-  <!-- Legend -->
-  <div class="legend">
-    <div class="legend-item"><div class="legend-dot must"></div><span>⭐ Must-Do — ห้ามตัด</span></div>
-    <div class="legend-item"><div class="legend-dot should"></div><span>🔶 Should-Do — ควรทำ</span></div>
-    <div class="legend-item"><div class="legend-dot nice"></div><span>🔸 Nice-to-Have — ตัดได้</span></div>
-  </div>
-</section>
-
-<!-- ===== DAY 1 ===== -->
-<section class="section">
-  <div class="day">
-    <div class="day-header">
-      <div class="day-num">1</div>
-      <div>
-        <div class="day-title">ถึงเฉิงตู + ไหว้พระ + เดิน Chunxi</div>
-        <div class="day-subtitle">✈️ เดินทางถึง → วัดเหวินซู → IFS Panda → หม้อไฟ → ริมแม่น้ำ</div>
-      </div>
+<style>
+.bud{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.big{font:700 clamp(40px,6vw,66px)/1 Prompt,sans-serif}
+.big small{font-size:18px;color:var(--mut);font-weight:500}
+.rows{margin-top:20px;display:grid;gap:13px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),color-mix(in srgb,var(--red) 70%,#ff9a5c));border-radius:8px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.box h3{font-size:19px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:800px){.bud{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:6.5em minmax(0,1fr) 5em;font-size:14px}table{font-size:14px}}
+</style>
+<section class="band" id="budget"><div class="wrap">
+  <h2>งบต่อคน (ผู้ใหญ่ 4 คน)</h2>
+  <p class="lead">ไม่รวมตั๋วเครื่องบินและเด็ก · คิดที่ 1 CNY ≈ 5 THB · ค่าที่พัก ค่ารถ และค่ากินเป็นราคาประมาณการ · ค่ารถปรับตามราคาเหมาจริงของร้านท้องถิ่น</p>
+  <div class="bud">
+    <div>
+      <div class="big">≈ 18,400 ฿ <small>/ คน</small></div>
+      <div class="note">เกินเพดาน 17,000 ฿ ราว 1,400 ฿ เพราะค่าเหมารถจริงแพงกว่าที่ประมาณไว้ · รวมตั๋วเครื่องบินแล้วประมาณ 31,580 ฿/คน</div>
+      <div class="rows" id="rows"></div>
     </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">เช้า</div>
-        <div class="tl-title">✈️ ถึงสนามบิน Chengdu → Check-in โรงแรม</div>
-        <div class="tl-desc">เดินทางจากสนามบินเข้าเมือง ฝากกระเป๋าที่โรงแรม</div>
-      </div>
-      <div class="tl-item nice">
-        <div class="tl-time">10:00 – 10:30</div>
-        <div class="tl-title">📸 เช็คอินโรงแรม ถ่ายรูป</div>
-        <div class="tl-desc">ถ่ายรูปห้อง วิวโรงแรม</div>
-        <div class="tl-tag nice">🔸 Nice-to-Have</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">11:00 – 13:00</div>
-        <div class="tl-title">⛩️ วัดเหวินซู (Wenshu Monastery)</div>
-        <div class="tl-desc">วัด Buddhist อนุรักษ์ดีที่สุดในเฉิงตู — กำแพงแดงถ่ายรูปสวยมาก จุดธูปขอพร ชิมชาจีน ดู Sichuan Opera face-changing • ค่าเข้าฟรี • Metro Line 1 ทางออก K</div>
-        <div class="tl-tag must">⭐ Must-Do</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">13:00 – 14:00</div>
-        <div class="tl-title">🍜 กินมื้อเที่ยง ถนน Wenshufang</div>
-        <div class="tl-desc">อาหาร Sichuan แท้ๆ ใกล้วัด</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">14:30 – 17:00</div>
-        <div class="tl-title">🛍️ เดิน Chunxi Road + Taikoo Li</div>
-        <div class="tl-desc">ช้อปปิ้ง ถ่ายรูปสถาปัตยกรรม Taikoo Li — เด็กนั่งรถเข็นสบาย</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">17:00 – 18:00</div>
-        <div class="tl-title">🐼 IFS ถ่ายรูปกับแพนด้าปีนตึก</div>
-        <div class="tl-desc">จุดเช็คอิน Iconic ของเฉิงตู! แพนด้ายักษ์ปีนตึก IFS — ต้องไปชั้น 7 Sky Garden</div>
-        <div class="tl-tag must">⭐ Must-Do</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">18:30 – 20:30</div>
-        <div class="tl-title">🍲 กินหม้อไฟ Sichuan</div>
-        <div class="tl-desc">ร้านดัง: 小龙坎 (Xiaolongkan) หรือ 海底捞 (Haidilao — มีเก้าอี้เด็ก) • งบประมาณ ~350-450 ฿/คน</div>
-        <div class="tl-tag must">⭐ Must-Do</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">21:00 – 22:00</div>
-        <div class="tl-title">🌉 เดินเล่นริมแม่น้ำ Anshun Bridge</div>
-        <div class="tl-desc">ถ่ายรูป Night view สะพานโบราณ — บรรยากาศสุดโรแมนติก</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Image Break: Hotpot -->
-<div class="section" style="padding-top:0; padding-bottom:0;">
-  <div class="img-break" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-    <div class="img-caption">🍲 หม้อไฟ Sichuan — ต้องลอง!</div>
-  </div>
-</div>
-
-<!-- ===== DAY 2 ===== -->
-<section class="section">
-  <div class="day">
-    <div class="day-header">
-      <div class="day-num">2</div>
-      <div>
-        <div class="day-title">⛷️ เล่นสกี Xiling Snow Mountain</div>
-        <div class="day-subtitle">ไฮไลท์ของทริป — เล่นหิมะ สกี ถ่ายรูป Content ทั้งวัน</div>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">07:00</div>
-        <div class="tl-title">⏰ ตื่นนอน</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">07:00 – 08:00</div>
-        <div class="tl-title">🚿 อาบน้ำ แต่งตัว เตรียมตัว</div>
-        <div class="tl-desc">1 ชั่วโมงเต็มสำหรับสาวๆ เตรียมตัว 💅</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">08:00 – 08:30</div>
-        <div class="tl-title">🥐 กินข้าวเช้า</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">08:30 – 10:30</div>
-        <div class="tl-title">🚗 เดินทาง Chengdu → Xiling Snow Mountain</div>
-        <div class="tl-desc">~110 km ใช้เวลาราว 2 ชั่วโมง • เช่ารถ/จ้าง Driver ไป-กลับ ~2,500-3,000 ฿ (แบ่ง 5 คน)</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">10:30 – 11:00</div>
-        <div class="tl-title">🎫 ซื้อตั๋ว + ขึ้น Cable Car</div>
-        <div class="tl-desc">ค่าเข้า + Cable Car ไป-กลับ ~1,500 ฿/คน (เด็ก 2 ขวบฟรี)</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">11:00 – 16:00</div>
-        <div class="tl-title">⛷️ เล่นสกี / เล่นหิมะ Yingxue Square</div>
-        <div class="tl-desc">สกีรีสอร์ทระดับ 2,200-2,400 ม. — 7 Ski Runs • เช่าอุปกรณ์สกี ~900 ฿/คน (Weekday) / ~1,400 ฿/คน (Weekend) • ก.พ. = Peak Season หิมะหนาที่สุด • เด็กเล่นหิมะได้ ไม่ต้องสกี</div>
-        <div class="tl-tag must">⭐ Must-Do — ไฮไลท์ทริป</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">16:00 – 17:00</div>
-        <div class="tl-title">🚡 ลง Cable Car → Check-in โรงแรมตีนเขา</div>
-        <div class="tl-desc">พักที่ Dayi County หรือ Xiling Town — ประหยัดเวลา ไม่ต้องขับกลับ 2 ชม.</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">17:30 – 19:00</div>
-        <div class="tl-title">♨️ แช่ออนเซ็น Huashuiwan Hot Spring</div>
-        <div class="tl-desc">รีสอร์ทน้ำพุร้อนใกล้ Xiling — ผ่อนคลายกล้ามเนื้อหลังเล่นสกีทั้งวัน (optional)</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">19:30 – 21:00</div>
-        <div class="tl-title">🍜 กินข้าวเย็นร้านในเมือง Dayi</div>
-        <div class="tl-desc">ลองเนื้อรมควัน Xiling / ซุปเห็ด / Dayi blood curd</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">21:30</div>
-        <div class="tl-title">💤 นอนตีนเขา — Night 2</div>
-        <div class="tl-desc">พักผ่อนเต็มที่ ก่อนตื่นมาถ่ายรูป Sunrise ยอดเขา 🌅</div>
-      </div>
+    <div>
+      <div class="box"><h3>ดึงงบกลับให้ต่ำกว่า 17,000 ฿</h3>
+        <table><tbody>
+          <tr><td>จองร้านเหมารถท้องถิ่น ต่อราคา 2 วันเหลือ ~¥2,400</td><td class="n">−500</td></tr>
+          <tr><td>เช่าชุด Luodai ไม่เอาแต่งหน้าทำผม</td><td class="n">−500</td></tr>
+          <tr><td>มื้อกลางวันกินบะหมี่หรือเกี๊ยวท้องถิ่น</td><td class="n">−500</td></tr>
+          <tr><td>โรงแรมเฉินตู ~CNY 350/ห้อง (3 คืน)</td><td class="n">−525</td></tr>
+          <tr><td><b>เหลือประมาณ</b></td><td class="n"><b>16,375</b></td></tr>
+        </tbody></table></div>
+      <div class="box"><h3>Option สกี (จ่ายเฉพาะคนเล่น)</h3>
+        <div class="scroll"><table><thead><tr><th>ที่</th><th>รายการ</th><th class="n">THB</th></tr></thead><tbody>
+          <tr><td>Xiling</td><td>2 ชม. + ชุดสกี + ครู 1 ชม.</td><td class="n">2,300–3,750</td></tr>
+          <tr><td>Wawu</td><td>1 ชม. รวมอุปกรณ์ (80 CNY)</td><td class="n">400</td></tr>
+          <tr><td>Xiling</td><td>กระเช้า Riyueping (หิมะธรรมชาติ)</td><td class="n">490</td></tr>
+          <tr><td>ทั้งคู่</td><td>ห่วงยาง / เลื่อนหิมะ</td><td class="n">50–100</td></tr>
+        </tbody></table></div></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- Image Break: Skiing -->
-<div class="section" style="padding-top:0; padding-bottom:0;">
-  <div class="img-break" style="background-image: url('https://images.unsplash.com/photo-1516351950028-b976f7373d70?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-    <div class="img-caption">⛷️ Xiling Snow Mountain — เล่นสกีท่ามกลางหิมะ</div>
+<style>
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.stays .box{margin:0;transition:transform .2s}
+.stays .box:hover{transform:translateY(-3px)}
+.stays .p{font:700 24px Prompt,sans-serif;color:var(--red)}
+</style>
+<section class="band" id="stay" style="background:var(--ice)"><div class="wrap">
+  <h2>ที่พักและรถ</h2>
+  <p class="lead">จอง 2 ห้อง ห้องละไม่เกิน 3,000 ฿/คืน · ใช้โรงแรมเฉินตูเป็นฐาน ย้ายออกแค่คืนไป Wawu (ฝากกระเป๋าใหญ่ไว้ที่โรงแรม) · D2 Didi + รถไฟ · D3–D4 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ ไม่ต้องใช้ Child Seat</p>
+  <div class="stays">
+    <div class="box"><h3>N1 · เฉินตู</h3><div class="p">~2,100 ฿</div>Chunxi Road / Taikoo Li · ขอ Early Check-in</div>
+    <div class="box"><h3>N2 · เฉินตู</h3><div class="p">~2,100 ฿</div>โรงแรมเดิม ไม่ต้องย้าย</div>
+    <div class="box"><h3>N3 · ตีนเขา Wawu</h3><div class="p">~2,250 ฿</div>แถว Yanu Lake · แบกแค่กระเป๋าใบเล็ก</div>
+    <div class="box"><h3>N4 · เฉินตู</h3><div class="p">~2,100 ฿</div>โรงแรมเดิม · เดินไป IFS ได้ · ฝากกระเป๋าวันสุดท้าย</div>
   </div>
-</div>
+  <p class="note">ราคาต่อห้องต่อคืน · Option: จองห้อง 1 ห้องตั้งแต่คืน 14 Feb ไว้อาบน้ำและงีบทันทีที่ถึง +525 ฿/คน</p>
+</div></section>
 
-<!-- ===== DAY 3 ===== -->
-<section class="section">
-  <div class="day">
-    <div class="day-header">
-      <div class="day-num">3</div>
-      <div>
-        <div class="day-title">🌅 Sunrise Xiling → กลับเฉิงตู → ลั้วไต้</div>
-        <div class="day-subtitle">ถ่ายรูปยอดเขาเช้า → ลง Dayi → Luodai Ancient Town</div>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item should">
-        <div class="tl-time">06:30 – 07:30</div>
-        <div class="tl-title">🌅 ถ่ายรูป Sunrise / Sea of Clouds</div>
-        <div class="tl-desc">(ใครอยากได้ภาพเทพเท่านั้น — สาวๆ นอนต่อก็ได้)</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">07:30 – 09:00</div>
-        <div class="tl-title">🚿 อาบน้ำ กินข้าวเช้า Check-out</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">09:00 – 11:00</div>
-        <div class="tl-title">🚗 ขับกลับเฉิงตู → Check-in โรงแรมในเมือง</div>
-        <div class="tl-desc">กลับถึง Chunxi Road → ฝากกระเป๋า / Check-in</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">11:00 – 12:00</div>
-        <div class="tl-title">🍜 กินมื้อเที่ยง</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">12:30 – 13:15</div>
-        <div class="tl-title">🚇 เดินทางไป Luodai Ancient Town</div>
-        <div class="tl-desc">Metro + Bus ~45 นาที — เอารถเข็นเด็กไปด้วย</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">13:30 – 17:30</div>
-        <div class="tl-title">🏮 ลั้วไต้ Luodai Ancient Town</div>
-        <div class="tl-desc">เมืองโบราณ Hakka อายุ 1,000+ ปี — โคมไฟแดง ถนนหิน สถาปัตยกรรมจีนโบราณ กิน Street Food (smoked goose!) • ถ่ายรูป Content ได้เต็มพื้นที่!</div>
-        <div class="tl-tag must">⭐ Must-Do</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">17:30 – 18:30</div>
-        <div class="tl-title">🚇 เดินทางกลับเมือง</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">19:00 – 20:30</div>
-        <div class="tl-title">🍜 กินข้าวเย็น</div>
-        <div class="tl-desc">💤 Night 3 — พักที่โรงแรมในเมือง</div>
-      </div>
-    </div>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.list li span{color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="food"><div class="wrap two">
+  <div><h2>ของกิน</h2><p class="lead">สายเผ็ดสั่งได้เต็มที่: เผ็ดกลาง <b>中辣</b> · เผ็ดมาก <b>特辣</b> (tè là) · สั่งแยกให้น้อง: <b>不要辣</b> (bú yào là)</p>
+    <ul class="list">
+      <li><b>หม้อไฟน้ำแดงเผ็ดชา 红汤火锅</b> <span>— D1 ใช้หม้อ 2 ช่อง ฝั่งแดงจัดเต็ม ฝั่งน้ำใสไว้ให้น้อง</span></li>
+      <li><b>ชวนชวน 串串</b> <span>— D4 เย็น แถว Chunxi สั่งน้ำซุปแดง</span></li>
+      <li><b>เต้าหู้หม่าโผ 麻婆豆腐</b> <span>— ร้านต้นตำรับ Chen Mapo 陈麻婆</span></li>
+      <li><b>ไก่โบ๋โบ๋ 钵钵鸡 · ไก่ราดน้ำมันพริก 口水鸡</b> <span>— ของว่าง Wenshu Fang</span></li>
+      <li><b>หัวกระต่ายเผ็ด 麻辣兔头</b> <span>— ของขึ้นชื่อเฉินตู สายลุยต้องลอง</span></li>
+      <li><b>ปอดสามีภรรยา 夫妻肺片</b> <span>— เนื้อวัวและเครื่องในราดน้ำมันพริก</span></li>
+      <li><b>เกี๊ยวน้ำมันพริก 红油抄手 · บะหมี่ตันตัน 担担面</b> <span>— มื้อเช้า/กลางวัน</span></li>
+      <li><b>ปลาน้ำเย็นพริกหม่าล่า 冷水鱼</b> <span>— Dujiangyan</span></li>
+      <li><b>ปลา Yayu 雅鱼 · หม้อไฟเห็ดป่า</b> <span>— Wawu</span></li>
+      <li><b>เส้นวุ้นถั่ว Shang Xin 伤心凉粉</b> <span>— Luodai เผ็ดจนน้ำตาไหล</span></li>
+      <li><b>สำหรับน้อง</b> <span>— เต้าหู้ยัดไส้ Hakka 酿豆腐, ขนมซานต้าเปา 三大炮, เกี๊ยวน้ำใส 清汤抄手</span></li>
+    </ul></div>
+  <div><h2>จุดถ่ายรูป</h2><p class="lead">ช่วงนี้หลังตรุษจีน โคมไฟน่าจะยังแขวนอยู่</p>
+    <ul class="list">
+      <li><b>กำแพงแดงวัดเหวินซู + โคมไฟ</b> <span>— D1 17:30</span></li>
+      <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 20:00</span></li>
+      <li><b>สะพานแขวน Anlan · สะพาน Nanqiao</b> <span>— D2</span></li>
+      <li><b>ลานหิมะ Yingxue Square</b> <span>— D3 Xiling</span></li>
+      <li><b>ป่าสนเกาะน้ำแข็ง · น้ำตกน้ำแข็ง</b> <span>— D4 Wawu</span></li>
+      <li><b>แพนด้าปีนตึก IFS · Taikoo Li</b> <span>— D5 สาย</span></li>
+      <li><b>บ้านดิน Hakka · Guangdong Guild Hall</b> <span>— D5 บ่าย แต่งชุดฮั่นฝู แสงเย็น</span></li>
+    </ul></div>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tips .box{margin:0;font-size:15px}
+.copyrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button{font:600 15px "IBM Plex Sans Thai",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--red)}
+button:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+#msg{font-size:14px;color:var(--pine);min-height:1.4em;margin-top:6px}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="tips" style="background:var(--card)"><div class="wrap">
+  <h2>ข้อควรระวัง</h2>
+  <div class="tips">
+    <div class="box"><h3>Wawu</h3>ปิดรับคนเข้า 14:00 · กระเช้าปิดซ่อมทุกวันพุธ จึงไปวันพฤหัส · ราคากระเช้าเป็นประมาณการ ควรเช็กใน Trip.com/Klook</div>
+    <div class="box"><h3>Xiling</h3>ถ้าไม่มีหิมะตกใหม่ ลานสกีอาจผสมหิมะเทียม อยากได้หิมะธรรมชาติให้ขึ้น Riyueping · เด็กสูงไม่เกิน 1.2 ม. ไม่เสียค่าตั๋วและกระเช้า</div>
+    <div class="box"><h3>วันสุดท้าย</h3>จองคิวร้านเช่าชุดที่ Luodai รอบบ่ายผ่าน Dianping/Meituan · ฝากกระเป๋าที่โรงแรมช่วงเช้า · ออกจาก Luodai ไม่เกิน 19:00 · ถึงไทย 00:25 เตรียมรถกลับบ้านไว้</div>
+    <div class="box"><h3>ทั่วไป</h3>ผูกบัตรไทยกับ Alipay/WeChat Pay · D2 จองตั๋วรถไฟ Xipu ⇄ Lidui Park บน Trip.com · บนเขาติดลบ เตรียมถุงมือ หมวก และรองเท้ากันลื่นให้น้อง</div>
   </div>
-</section>
+  <h2 style="margin-top:32px">ลง Google Sheet</h2>
+  <p class="lead">กด Copy → วางที่ช่อง A1 → Data → Split text to columns (คั่นด้วย Comma)</p>
+  <div class="copyrow"><button id="cpI">Copy ตารางแผนเที่ยว</button><button id="cpE" class="ghost">Copy ตารางค่าใช้จ่าย</button></div>
+  <div id="msg" role="status"></div>
+</div></section>
+<footer>แผนเที่ยวเฉินตู 15–19 Feb 2027 · ภาพวาดประกอบวาดขึ้นเอง · รูปจริงบางช่วงลิงก์จาก Klook, Trip.com, Google (ใช้ส่วนตัว) · กด "ดูรูปจริง" เพื่อเปิดรูปเพิ่ม · ราคาตรวจสอบ ธ.ค. 2026 ควรเช็กอีกครั้งก่อนเดินทาง</footer>
 
-<!-- Image Break: Jinli -->
-<div class="section" style="padding-top:0; padding-bottom:0;">
-  <div class="img-break" style="background-image: url('https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-    <div class="img-caption">🏮 Jinli Ancient Street — โคมไฟกลางคืน</div>
-  </div>
-</div>
+<script>
+{
+const BAN={
+d1:`<defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a4f"/><stop offset="1" stop-color="#43305a"/></linearGradient></defs>
+<rect width="800" height="200" fill="url(#b1)"/><circle cx="690" cy="42" r="18" fill="#fff3c4"/>
+<g fill="#fff" opacity=".7"><circle cx="120" cy="30" r="1.5"/><circle cx="260" cy="20" r="1.2"/><circle cx="420" cy="38" r="1.5"/><circle cx="560" cy="18" r="1.2"/><circle cx="760" cy="70" r="1.3"/></g>
+<rect x="40" y="108" width="300" height="92" fill="#b3202f"/><rect x="40" y="108" width="300" height="10" fill="#8f1724"/>
+<path d="M18 112 Q190 66 362 112 L344 100 Q190 60 36 100Z" fill="#2a1a14"/><rect x="165" y="140" width="50" height="60" rx="25" fill="#5e0f18"/>
+<g class="sway"><path d="M95 104v14" stroke="#2a1a14" stroke-width="2"/><ellipse cx="95" cy="128" rx="10" ry="13" fill="#ff4d4d"/><rect x="91" y="140" width="8" height="5" fill="#ffd27a"/></g>
+<g class="sway" style="animation-delay:-1s"><path d="M285 104v14" stroke="#2a1a14" stroke-width="2"/><ellipse cx="285" cy="128" rx="10" ry="13" fill="#ff4d4d"/><rect x="281" y="140" width="8" height="5" fill="#ffd27a"/></g>
+<rect x="420" y="160" width="380" height="40" fill="#142038"/>
+<path d="M430 128 Q600 96 790 128 L790 136 L430 136Z" fill="#3a2a22"/><g fill="#3a2a22"><rect x="440" y="136" width="6" height="22"/><rect x="530" y="136" width="6" height="22"/><rect x="620" y="136" width="6" height="22"/><rect x="710" y="136" width="6" height="22"/></g><rect x="425" y="152" width="370" height="8" fill="#3a2a22"/>
+<g fill="#ffd27a"><circle cx="470" cy="144" r="3"/><circle cx="500" cy="144" r="3"/><circle cx="560" cy="144" r="3"/><circle cx="590" cy="144" r="3"/><circle cx="650" cy="144" r="3"/><circle cx="680" cy="144" r="3"/><circle cx="740" cy="144" r="3"/></g>
+<g class="glow" stroke="#ffd27a" stroke-width="3"><path d="M455 172h40M545 180h50M640 174h40M720 184h50"/></g>`,
+d2:`<defs><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe2f3"/><stop offset="1" stop-color="#eef8fc"/></linearGradient></defs>
+<rect width="800" height="200" fill="url(#b2)"/>
+<path d="M0 120 L120 60 L230 110 L360 50 L480 105 L600 55 L720 100 L800 70 V200 H0Z" fill="#8fbfa6"/>
+<path d="M0 150 L150 100 L300 140 L470 95 L640 140 L800 110 V200 H0Z" fill="#3f7a63"/>
+<path d="M0 170 Q400 140 800 165 V200 H0Z" fill="#5aa7c9"/>
+<path d="M320 168 Q420 150 520 166 Q420 176 320 168Z" fill="#3f7a63"/>
+<g class="flow" stroke="#e8f7ff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 182 Q200 170 400 180 T800 178"/><path d="M60 194 Q260 184 460 192 T800 190"/></g>
+<rect x="560" y="80" width="8" height="80" fill="#5b3a29"/><rect x="740" y="80" width="8" height="80" fill="#5b3a29"/>
+<path d="M564 84 Q654 140 744 84" stroke="#5b3a29" stroke-width="3" fill="none"/><path d="M564 128 L744 128" stroke="#5b3a29" stroke-width="4"/>
+<g stroke="#5b3a29" stroke-width="1.5"><path d="M594 100v28M624 112v16M654 118v10M684 112v16M714 100v28"/></g>`,
+d3:`<defs><linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d4ee"/><stop offset="1" stop-color="#f2faff"/></linearGradient></defs>
+<rect width="800" height="200" fill="url(#b3)"/>
+<path d="M0 110 L140 40 L260 100 L400 30 L540 95 L680 45 L800 90 V200 H0Z" fill="#9fb8c9"/>
+<path d="M140 40 L118 62 L136 58 L150 70 L166 56Z M400 30 L374 58 L394 52 L410 66 L428 50Z M680 45 L656 70 L676 64 L692 76 L708 62Z" fill="#fff"/>
+<path d="M0 200 L0 105 Q380 60 800 150 L800 200Z" fill="#fff"/>
+<g fill="#2f5d50"><path d="M640 150l14-34 14 34z"/><path d="M690 160l12-30 12 30z"/><path d="M80 120l12-30 12 30z"/><path d="M40 128l10-26 10 26z"/></g>
+<g fill="#fff"><path d="M648 128l6-12 6 12z"/><path d="M86 102l6-12 6 12z"/></g>
+<g class="skier"><g transform="translate(150 78)"><circle cx="8" cy="0" r="5" fill="#ffd8b0"/><path d="M8 5l-6 12 8 6" stroke="#d7263d" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-6 26l30 7" stroke="#18202b" stroke-width="3" stroke-linecap="round"/></g></g>
+<g id="snow3" fill="#fff"></g>`,
+d4:`<defs><linearGradient id="b4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe1ee"/><stop offset="1" stop-color="#f7fbfd"/></linearGradient></defs>
+<rect width="800" height="200" fill="url(#b4)"/>
+<path d="M90 200 L180 72 L640 72 L730 200Z" fill="#7d94a3"/><path d="M180 72 L640 72 L660 100 Q410 112 160 100Z" fill="#fff"/>
+<path d="M420 104 L460 104 L470 190 L410 190Z" fill="#bfe6f7"/><g stroke="#fff" stroke-width="3"><path d="M428 110v74M442 108v80M456 110v74"/></g>
+<g fill="#e9f4fa" stroke="#9fb3c0" stroke-width="1.5"><path d="M40 200l22-60 22 60z"/><path d="M90 200l18-50 18 50z"/><path d="M690 200l20-56 20 56z"/><path d="M740 200l16-44 16 44z"/><path d="M250 200l16-40 16 40z"/><path d="M560 200l16-40 16 40z"/></g>
+<path d="M40 190 L520 52" stroke="#33414d" stroke-width="2"/>
+<g class="gond"><g transform="translate(80 172)"><path d="M0 0v10" stroke="#33414d" stroke-width="2"/><rect x="-14" y="10" width="28" height="22" rx="6" fill="#d7263d"/><rect x="-9" y="14" width="8" height="8" rx="2" fill="#fff"/><rect x="2" y="14" width="8" height="8" rx="2" fill="#fff"/></g></g>`,
+d5:`<defs><linearGradient id="b5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc79a"/><stop offset="1" stop-color="#fff0e2"/></linearGradient></defs>
+<rect width="800" height="200" fill="url(#b5)"/><circle cx="640" cy="120" r="40" fill="#ffe2b8"/>
+<path d="M90 130v42c0 18 94 30 210 30s210-12 210-30v-42z" fill="#d9a274"/>
+<ellipse cx="300" cy="128" rx="214" ry="40" fill="#5b3a29"/><ellipse cx="300" cy="126" rx="120" ry="18" fill="#c98a5a"/>
+<g fill="#5b3a29"><rect x="130" y="160" width="10" height="14"/><rect x="190" y="168" width="10" height="14"/><rect x="260" y="172" width="10" height="14"/><rect x="330" y="172" width="10" height="14"/><rect x="400" y="168" width="10" height="14"/><rect x="460" y="160" width="10" height="14"/></g>
+<g class="sway"><path d="M170 150v10" stroke="#5b3a29" stroke-width="2"/><ellipse cx="170" cy="168" rx="8" ry="10" fill="#d7263d"/></g>
+<g class="sway" style="animation-delay:-1.5s"><path d="M430 150v10" stroke="#5b3a29" stroke-width="2"/><ellipse cx="430" cy="168" rx="8" ry="10" fill="#d7263d"/></g>
+<g class="fly"><g transform="translate(560 150) rotate(-24)"><path d="M0 0l40-4 6-8h5l-3 8 14-1 4-4h4l-3 6 3 6h-4l-4-4-14-1 3 8h-5l-6-8-40-4z" fill="#18202b"/></g></g>`};
+const CAT={train:"mv",plane:"mv",car:"mv",bed:"mv",temple:"ct",camera:"ct",bridge:"ct",mall:"ct",house:"ct",dress:"ct",river:"nt",lake:"nt",ski:"sn",snow:"sn",cable:"sn",frost:"sn",food:"fd",hotpot:"fd"};
+const D=[
+{id:"d1",t:"Day 1 · วัด + เที่ยวกลางคืน",dt:"Mon 15 Feb",st:"ค้าง: เฉินตู",s:[
+["05:10","ลง TFU ผ่าน ตม. รับกระเป๋า","ใช้เวลาราว 1 ชม.","plane",""],
+["06:30","รถเข้าเมือง","~1 ชม. นัดรถล่วงหน้า","car",""],
+["07:30","ฝากกระเป๋า แล้วกินมื้อเช้า (抄手 / 甜水面)","ขอ Early Check-in ไว้ตอนจอง","food","成都 红油抄手 甜水面"],
+["09:00","วัดเหวินซู ช่วงเช้าคนน้อย จิบชาในวัด","เข้าฟรี · แต่งตัวสบาย ๆ","temple","Wenshu Monastery Chengdu"],
+["11:30","มื้อกลางวันอาหารเสฉวนแถว Wenshu Fang (ไก่ราดน้ำมันพริก 口水鸡 / บะหมี่ตันตัน 担担面 / เกี๊ยว 钟水饺)","สายเผ็ดจัดได้เต็มที่","food","成都 川菜 口水鸡 担担面"],
+["13:00","เช็กอิน แล้วงีบชดเชยไฟลต์ดึก","","bed",""],
+["16:30","แต่งตัว","1 ชม.","dress",""],
+["17:30","Wenshu Fang: กำแพงแดง + โคมไฟ","แสงเย็นถ่ายรูปสวย","camera","文殊坊 红墙 灯笼"],
+["18:30","หม้อไฟน้ำแดงเผ็ดชา (หม้อ 2 ช่อง)","ฝั่งน้ำใสให้น้อง","hotpot","成都 红汤火锅"],
+["20:00","สะพาน Anshun + ริมแม่น้ำ Jinjiang","21:30 กลับโรงแรม","bridge","Anshun Bridge Chengdu night","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNjbUyUmwRPCDLe1iUqv-An7K3cyH5E3SB0u1cxsf8JfkLx6pv-Zw0-HQg&s=10"]]},
+{id:"d2",t:"Day 2 · ตูเจียงเยี่ยน ไปเช้าเย็นกลับ",dt:"Tue 16 Feb",st:"ค้าง: เฉินตู (โรงแรมเดิม)",s:[
+["09:00","แต่งตัว กินมื้อเช้า","วันนี้ไม่ต้องขนกระเป๋า","dress",""],
+["10:00","Didi 2 คันไปสถานี Xipu (犀浦)","~35–45 นาที","car",""],
+["10:50","รถไฟ Xipu → Lidui Park (离堆公园)","~20–30 นาที · ¥10–15/คน · จองบน Trip.com ด้วยพาสปอร์ต","train",""],
+["11:30","มื้อกลางวันแถว Guanxian","ลองปลาน้ำเย็นหม่าล่า","food","都江堰 冷水鱼"],
+["13:00","Dujiangyan: ปากปลา Yuzui, สะพานแขวน Anlan, วัด Erwang","ตั๋ว 80 CNY · จากสถานีเดิน ~1.2 กม. หรือแท็กซี่ 10 นาที","river","Dujiangyan Irrigation System Anlan Bridge"],
+["17:00","เดินเล่น Guanxian Old Town","","camera","灌县古城"],
+["18:30","ไฟสะพาน Nanqiao (Option)","","bridge","都江堰 南桥 夜景"],
+["19:15","รถไฟกลับ Xipu แล้ว Didi เข้าโรงแรม","ถึงโรงแรม ~20:30 · รถไฟเที่ยวสุดท้าย ~21:00","train",""]]},
+{id:"d3",t:"Day 3 · ❄ Xiling → Wawu",dt:"Wed 17 Feb",st:"ค้าง: ตีนเขา Wawu",s:[
+["07:30","แต่งตัว เช็กเอาต์ ฝากกระเป๋าใหญ่ไว้ที่โรงแรม","แบกไปแค่กระเป๋าใบเล็กสำหรับ 1 คืน","dress",""],
+["08:30","ออกจากเฉินตูไป Xiling","~2.5 ชม. · เริ่มเหมารถพร้อมคนขับ 2 วัน (D3–D4)","car",""],
+["11:00","กระเช้า Yuanyang → ลานสกี Yingxue","","cable","西岭雪山 鸳鸯池索道"],
+["11:30","สกี (Option) หรือเล่นหิมะ เลื่อนหิมะ ห่วงยาง","","ski","西岭雪山 滑雪场","https://res.klook.com/image/upload/c_crop,h_800,w_1280,x_0,y_29,z_0.1/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/agyusalja6dq0zetbfly.jpg"],
+["13:00","มื้อกลางวันบนเขา","","food",""],
+["14:00","เล่นหิมะ ถ่ายรูป","อยากได้หิมะธรรมชาติแน่ ๆ ให้ขึ้น Riyueping","snow","西岭雪山 映雪广场 雪景"],
+["15:30","ขับไป Wawu","~3 ชม. น้องนอนบนรถได้","car",""],
+["18:30","เช็กอินแถว Yanu Lake + มื้อเย็น","บางโรงแรมมีน้ำพุร้อน","lake","雅女湖 瓦屋山 冬天"]]},
+{id:"d4",t:"Day 4 · ❄ Wawu → เฉินตู",dt:"Thu 18 Feb",st:"ค้าง: เฉินตู",s:[
+["08:30","ไปประตูทางเข้า Wawu","ปิดรับคนเข้า 14:00","car",""],
+["09:00","กระเช้า Jinhuaqiao → Gufoping ขึ้นยอด","","cable","瓦屋山 索道 雪","https://ak-d.tripcdn.com/images/1mi6a224x9bdye71e3BCF.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E"],
+["10:00","ป่าสนเกาะน้ำแข็ง น้ำตกน้ำแข็ง ทะเลหมอก","ยอด ~2,830 ม.","frost","瓦屋山 雾凇 冰瀑"],
+["11:30","Xiang'er Villa: เล่นหิมะ หรือสกี","สกี 80 CNY/ชม.","ski","瓦屋山 象耳山庄 滑雪"],
+["13:00","มื้อกลางวัน","","food",""],
+["14:30","ขับกลับเฉินตู","~3 ชม. · จบเหมารถ","car",""],
+["18:00","กลับเข้าโรงแรมเดิม รับกระเป๋าใหญ่ พักผ่อน","","bed",""],
+["19:30","ชวนชวนใกล้โรงแรม + เดินเล่น Chunxi Road ตอนกลางคืน","IFS ย้ายไปพรุ่งนี้ ไม่ต้องรีบ","hotpot","成都 串串香"]]},
+{id:"d5",t:"Day 5 · IFS → Luodai → บินกลับ",dt:"Fri 19 Feb",st:"บินกลับ 22:05",s:[
+["09:00","ตื่นสาย กินมื้อเช้า","วันนี้ไม่ต้องรีบ","food",""],
+["10:00","แต่งตัว เช็กเอาต์ ฝากกระเป๋าไว้ที่โรงแรม","ทำ Online Check-in","dress",""],
+["11:00","IFS + Taikoo Li + วัด Daci","แพนด้าปีนตึก · เดินจากโรงแรม","mall","Chengdu IFS panda Taikoo Li","https://cdn.sanity.io/images/f8lauh0h/production/89cf61b82bdc599bc3822a8023ed10c749c4d950-1280x947.jpg"],
+["12:30","มื้อกลางวันแถว Chunxi (เต้าหู้หม่าโผ / บะหมี่ตันตัน)","","food","陈麻婆豆腐"],
+["13:30","รับกระเป๋า ขึ้นรถ MPV ไป Luodai","~1 ชม.","car",""],
+["14:30","ร้านเช่าชุด Luodai: แต่งหน้า ทำผม เปลี่ยนชุด","จองคิวรอบบ่ายล่วงหน้า","dress","洛带古镇 汉服 拍照"],
+["15:30","ถ่ายรูป: บ้านดิน Hakka, Guangdong Guild Hall, ถนนหินโบราณ","แสงเย็น 17:00–18:00 สวยสุด","house","洛带古镇 博客小镇 土楼"],
+["17:45","คืนชุด กินมื้อเย็น Hakka + เส้นวุ้นถั่ว Shang Xin","","food","洛带 伤心凉粉"],
+["18:45","ออกจาก Luodai ไป TFU","~1 ชม.","car",""],
+["19:45","เช็กอิน โหลดกระเป๋า","TFU T1","plane",""],
+["22:05","บินกลับ BKK (MU7221)","ถึง 00:25 วันที่ 20","plane",""]],pb:"Plan B: ถ้าร้านเช่าชุดที่จองปิดเร็ว (บางร้านปิด ~18:00) ให้สลับ ไป Luodai ช่วงเช้า 10:30 แล้วกลับมาเดิน IFS ตอนบ่าย ออกไปสนามบิน 19:00"}];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph=q=>q?`<br><a class="ph" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}" target="_blank" rel="noopener">ดูรูปจริง ↗</a>`:"";
+document.getElementById("days").innerHTML=D.map((d,i)=>`<article class="day" id="${d.id}" style="animation-delay:${i*.08}s"><div class="ban"><svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BAN[d.id]}</svg><div class="tag"><h3>${esc(d.t)}</h3><span class="dt">${esc(d.dt)}</span></div><span class="stay">${esc(d.st)}</span></div><ol class="sched">${d.s.map(r=>`<li><span class="tm">${r[0]}</span><span class="ic ${CAT[r[3]]}"><svg aria-hidden="true"><use href="#i-${r[3]}"/></svg></span><span class="tx">${esc(r[1])}${r[2]?`<span class="nt">${esc(r[2])}</span>`:""}${r[5]?`<img class="pic" src="${esc(r[5])}" alt="${esc(r[1])}" loading="lazy" referrerpolicy="no-referrer">`:""}${ph(r[4])}</span></li>`).join("")}</ol>${d.pb?`<div class="planb">${esc(d.pb)}</div>`:""}</article>`).join("");
 
-<!-- ===== DAY 4 ===== -->
-<section class="section">
-  <div class="day">
-    <div class="day-header">
-      <div class="day-num">4</div>
-      <div>
-        <div class="day-title">⛩️ วัดเต๋า + Jinli + Content เต็มวัน</div>
-        <div class="day-subtitle">Qingyang Palace → Wuhou → Jinli → Chunxi Shopping</div>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">07:00 – 08:00</div>
-        <div class="tl-title">🚿 ตื่นนอน + อาบน้ำ แต่งตัว</div>
-        <div class="tl-desc">แต่งตัวสวย ถ่ายรูปวันนี้เยอะ</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">08:00 – 09:00</div>
-        <div class="tl-title">🥐 กินข้าวเช้า</div>
-      </div>
-      <div class="tl-item nice">
-        <div class="tl-time">09:30 – 11:00</div>
-        <div class="tl-title">⛩️ Qingyang Palace (วัดเต๋า)</div>
-        <div class="tl-desc">วัดเต๋าเก่าแก่ 1,300+ ปี — บรรยากาศสงบ สวนชา ค่าเข้า ~50 ฿ • ถ่ายรูปในสไตล์ Oriental</div>
-        <div class="tl-tag nice">🔸 Nice-to-Have</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">11:30 – 13:30</div>
-        <div class="tl-title">🏯 Wuhou Shrine + กินมื้อเที่ยง</div>
-        <div class="tl-desc">ศาลเจ้าสามก๊ก (สามกษัตริย์) — ติดกับ Jinli เดินไปต่อได้เลย</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item must">
-        <div class="tl-time">14:00 – 17:30</div>
-        <div class="tl-title">🏮 Jinli Ancient Street</div>
-        <div class="tl-desc">CNN จัดอันดับ "ถนนที่สวยที่สุดในโลก 2019" — Street Food, ของฝาก, ชา, สถาปัตยกรรม Qing Dynasty • ถ่ายรูปแสงเย็นสวยที่สุด</div>
-        <div class="tl-tag must">⭐ Must-Do</div>
-      </div>
-      <div class="tl-item should">
-        <div class="tl-time">18:00 – 20:00</div>
-        <div class="tl-title">🛍️ Chunxi Road + ซื้อของฝาก</div>
-        <div class="tl-desc">ช้อปของฝาก: ชาจีน, ตุ๊กตาแพนด้า, เครื่องเทศ Sichuan, ขนม</div>
-        <div class="tl-tag should">🔶 Should-Do</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">20:30 – 22:00</div>
-        <div class="tl-title">🍲 มื้อค่ำพิเศษ — หม้อไฟอีกรอบ / BBQ Sichuan</div>
-        <div class="tl-desc">💤 Night 4 — คืนสุดท้ายในเมือง</div>
-      </div>
-    </div>
-  </div>
-</section>
+for(const im of document.querySelectorAll("img.pic")){const drop=()=>im.remove();im.addEventListener("error",drop);if(im.complete&&!im.naturalWidth)drop()}
 
-<!-- ===== DAY 5 ===== -->
-<section class="section">
-  <div class="day">
-    <div class="day-header">
-      <div class="day-num">5</div>
-      <div>
-        <div class="day-title">✈️ Check-out + กลับบ้าน</div>
-        <div class="day-subtitle">กินข้าวเช้า → ซื้อของฝากเพิ่ม → สนามบิน</div>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-time">07:30 – 09:00</div>
-        <div class="tl-title">🥐 ตื่นสบายๆ + อาหารเช้า + Check-out</div>
-      </div>
-      <div class="tl-item nice">
-        <div class="tl-time">09:30 – 11:30</div>
-        <div class="tl-title">🛍️ ซื้อของฝากเพิ่ม (ถ้าเหลือเวลา)</div>
-        <div class="tl-desc">ตามเวลาบิน — ถ้าบินบ่าย/เย็นก็มีเวลาเดินเพิ่ม</div>
-        <div class="tl-tag nice">🔸 Nice-to-Have</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">12:00+</div>
-        <div class="tl-title">✈️ เดินทางไปสนามบิน → กลับบ้าน</div>
-        <div class="tl-desc">BYE BYE CHENGDU 🐼❄️ See you again!</div>
-      </div>
-    </div>
-  </div>
-</section>
+const B=[["ที่พัก",4275],["ค่าเดินทาง",5525],["ค่าเข้าชม",2900],["เช่าชุด Luodai",1000],["ค่ากิน",4700]];
+const mx=Math.max(...B.map(b=>b[1]));
+document.getElementById("rows").innerHTML=B.map((b,i)=>`<div class="row"><span>${b[0]}</span><span class="bar"><i style="width:${(b[1]/mx*100).toFixed(1)}%;animation-delay:${.2+i*.12}s"></i></span><span class="v">${b[1].toLocaleString("en-US")} ฿</span></div>`).join("");
 
-<!-- ===== HOTELS ===== -->
-<section class="section" id="hotels">
-  <div class="section-label">Hotels</div>
-  <h2 class="section-title">🏨 ที่พักแนะนำ 3 ตัวเลือก</h2>
-  <p class="section-desc">ย่าน Chunxi Road / Taikoo Li — ใจกลางเมือง เดินไป IFS, ร้านอาหาร, Metro ได้สบาย • งบไม่เกิน 3,000 ฿/ห้อง/คืน • มีห้อง Family / เปลเด็กฟรี</p>
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+let out="";for(let i=0;i<46;i++){const x=(i*27+rnd()*20)%1200,h=22+rnd()*26,y=378-rnd()*18;out+=`<path d="M${x.toFixed(0)} ${(y-h).toFixed(0)} L${(x-h*.35).toFixed(0)} ${y.toFixed(0)} L${(x+h*.35).toFixed(0)} ${y.toFixed(0)}Z"/>`}
+document.getElementById("trees").innerHTML=out;
+const flakes=(n,w,hgt,maxr)=>{let f="";for(let i=0;i<n;i++){f+=`<circle class="flake" cx="${(rnd()*w).toFixed(0)}" cy="${(-rnd()*hgt).toFixed(0)}" r="${(1+rnd()*maxr).toFixed(1)}" opacity="${(.5+rnd()*.5).toFixed(2)}" style="animation-duration:${(6+rnd()*8).toFixed(1)}s;animation-delay:${(-rnd()*14).toFixed(1)}s"/>`}return f};
+document.getElementById("flakes").innerHTML=flakes(60,1200,60,2.6);
+const s3=document.getElementById("snow3");if(s3)s3.innerHTML=flakes(30,800,40,2);
 
-  <div class="hotel-grid">
-    <!-- Hotel 1 -->
-    <div class="hotel-card pick">
-      <div class="hotel-img" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-        <div class="hotel-rank">Option 1</div>
-        <div class="hotel-pick-badge">⭐ แนะนำ</div>
-      </div>
-      <div class="hotel-body">
-        <div class="hotel-name">Mercure Chengdu Chunxi Taikoo Li</div>
-        <div class="hotel-loc">📍 Chunxi Road — 4 ดาว • Review 9.6/10</div>
-        <div class="hotel-features">
-          <span class="hotel-feat">🍳 Free Breakfast</span>
-          <span class="hotel-feat">👶 Family Room</span>
-          <span class="hotel-feat">🚇 ใกล้ Metro</span>
-          <span class="hotel-feat">🐼 ใกล้ IFS</span>
-        </div>
-        <div class="hotel-price">
-          <span class="hotel-price-num">~1,600</span>
-          <span class="hotel-price-unit">฿ / ห้อง / คืน</span>
-        </div>
-        <div class="hotel-note">✅ มี Family Room • เปลเด็กฟรี • รีวิวครอบครัวดีมาก</div>
-      </div>
-    </div>
-    <!-- Hotel 2 -->
-    <div class="hotel-card">
-      <div class="hotel-img" style="background-image: url('https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-        <div class="hotel-rank">Option 2</div>
-      </div>
-      <div class="hotel-body">
-        <div class="hotel-name">Four Points by Sheraton Chunxi Road</div>
-        <div class="hotel-loc">📍 Chunxi Road — 4 ดาว • International Brand</div>
-        <div class="hotel-features">
-          <span class="hotel-feat">🍳 Breakfast</span>
-          <span class="hotel-feat">👶 Parent-Child Room</span>
-          <span class="hotel-feat">🏊 Pool</span>
-          <span class="hotel-feat">🅿️ Parking</span>
-        </div>
-        <div class="hotel-price">
-          <span class="hotel-price-num">~2,200</span>
-          <span class="hotel-price-unit">฿ / ห้อง / คืน</span>
-        </div>
-        <div class="hotel-note">✅ มี Chunxi Parent-Child Room — เตียง King + Single</div>
-      </div>
-    </div>
-    <!-- Hotel 3 -->
-    <div class="hotel-card">
-      <div class="hotel-img" style="background-image: url('https://images.unsplash.com/photo-1558963253-97f95e6c45e8?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;">
-        <div class="hotel-rank">Option 3</div>
-      </div>
-      <div class="hotel-body">
-        <div class="hotel-name">SSAW Garden Hotel Chunxi Taikoo Li</div>
-        <div class="hotel-loc">📍 Chunxi Road — 4.5 ดาว • เปิดใหม่ 2026 • Review 9.8/10</div>
-        <div class="hotel-features">
-          <span class="hotel-feat">🍳 Chinese Breakfast</span>
-          <span class="hotel-feat">✨ เปิดใหม่</span>
-          <span class="hotel-feat">🚶 เดินไป Anshun Bridge</span>
-          <span class="hotel-feat">🧹 สะอาดมาก</span>
-        </div>
-        <div class="hotel-price">
-          <span class="hotel-price-num">~2,800</span>
-          <span class="hotel-price-unit">฿ / ห้อง / คืน</span>
-        </div>
-        <div class="hotel-note">✅ เปิดใหม่ 2026 — Review Exceptional • เปลเด็กฟรี (ต่ำกว่า 3 ขวบ)</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stay Schedule -->
-  <h3 style="color:var(--text-bright); font-size:1.2rem; margin-top:3rem; margin-bottom:0.5rem;">🗓️ สรุปพักที่ไหนวันไหน</h3>
-  <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1rem;">ต้องจอง 2 ห้อง × 4 คืน = 8 room-nights (3 คืนในเมือง + 1 คืน Xiling)</p>
-  <div class="stay-grid">
-    <div class="stay-card">
-      <div class="stay-night">คืนที่ 1</div>
-      <div class="stay-hotel">🏙️ Chengdu (Chunxi)</div>
-      <div class="stay-loc">หลังถึง + ไหว้พระ + หม้อไฟ</div>
-    </div>
-    <div class="stay-card" style="border-color: rgba(96,165,250,0.4); background: linear-gradient(135deg, rgba(96,165,250,0.1), rgba(129,140,248,0.05));">
-      <div class="stay-night">คืนที่ 2 ⭐</div>
-      <div class="stay-hotel">❄️ Xiling (ตีนเขา)</div>
-      <div class="stay-loc">พักหลังสกี ไม่ต้องขับกลับ</div>
-    </div>
-    <div class="stay-card">
-      <div class="stay-night">คืนที่ 3</div>
-      <div class="stay-hotel">🏙️ Chengdu (Chunxi)</div>
-      <div class="stay-loc">หลังกลับจากลั้วไต้</div>
-    </div>
-    <div class="stay-card">
-      <div class="stay-night">คืนที่ 4</div>
-      <div class="stay-hotel">🏙️ Chengdu (Chunxi)</div>
-      <div class="stay-loc">หลัง Jinli + Chunxi</div>
-    </div>
-  </div>
-
-  <div class="note-box">
-    <h4>💡 Tips เรื่องที่พัก</h4>
-    <ul>
-      <li><strong>ในเมือง Chengdu:</strong> พัก 3 คืน ห้อง Family/Twin ย่าน Chunxi Road</li>
-      <li><strong>ที่ Xiling:</strong> พัก 1 คืนที่ Dayi County หรือ Xiling Town (~400-600 CNY ≈ 2,000-3,000 ฿/ห้อง)</li>
-      <li>โรงแรมบนเขา Scandina Resort ~1,500 CNY (~7,500 ฿) เกินงบ — แนะนำพักตีนเขา</li>
-      <li>เด็ก 2 ขวบ นอนกับผู้ใหญ่ได้ / ขอเปลเด็กฟรี (ต่ำกว่า 3 ขวบส่วนใหญ่ฟรี)</li>
-      <li>จอง Trip.com / Booking.com / Agoda ถูกกว่าหน้าเคาน์เตอร์ 20-30%</li>
-      <li>⚠️ โรงแรมจีนบางแห่งไม่รับต่างชาติ — ต้องเช็ค "accepts foreigners" ก่อน</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== BUDGET ===== -->
-<section class="section" id="budget">
-  <div class="section-label">Budget</div>
-  <h2 class="section-title">💰 สรุปงบประมาณ</h2>
-  <p class="section-desc">ราคาต่อคน (ผู้ใหญ่) ไม่รวมตั๋วเครื่องบิน • เด็ก 2 ขวบส่วนใหญ่ฟรี • แปลงที่อัตรา 1 CNY ≈ 5 ฿</p>
-
-  <table class="budget-table">
-    <thead>
-      <tr>
-        <th>รายการ</th>
-        <th>ราคา / คน (฿)</th>
-        <th>หมายเหตุ</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>🏨 ที่พัก Chengdu 3 คืน (แบ่ง 2 คน/ห้อง)</td>
-        <td class="price-highlight">2,400 – 4,200</td>
-        <td>ขึ้นกับ Option โรงแรม</td>
-      </tr>
-      <tr>
-        <td>❄️ ที่พัก Xiling 1 คืน (แบ่ง 2 คน/ห้อง)</td>
-        <td class="price-highlight">~1,000 – 1,500</td>
-        <td>Dayi/Xiling Town ตีนเขา</td>
-      </tr>
-      <tr>
-        <td>⛷️ สกี (ตั๋วเข้า + Cable Car)</td>
-        <td class="price-highlight">~1,500</td>
-        <td>เด็ก 2 ขวบฟรี</td>
-      </tr>
-      <tr>
-        <td>⛷️ เช่าอุปกรณ์สกี</td>
-        <td class="price-highlight">~900</td>
-        <td>Weekday ถูกกว่า Weekend</td>
-      </tr>
-      <tr>
-        <td>🚗 รถไปสกี (แบ่ง 5 คน)</td>
-        <td class="price-highlight">~500</td>
-        <td>เช่ารถ/จ้าง Driver ไป-กลับ</td>
-      </tr>
-      <tr>
-        <td>🍜 อาหาร 4 วัน</td>
-        <td class="price-highlight">2,000 – 3,000</td>
-        <td>รวมหม้อไฟ + Street Food</td>
-      </tr>
-      <tr>
-        <td>🎫 ค่าเข้าที่เที่ยว</td>
-        <td class="price-highlight">~250</td>
-        <td>วัดเหวินซูฟรี + อื่นๆ</td>
-      </tr>
-      <tr>
-        <td>🚇 เดินทางในเมือง</td>
-        <td class="price-highlight">~500</td>
-        <td>Metro + Taxi/DiDi</td>
-      </tr>
-    </tbody>
-    <tfoot>
-      <tr>
-        <td>💎 รวมประมาณ / คน</td>
-        <td class="price-highlight" style="font-size:1.3rem;">~9,000 – 12,000</td>
-        <td>ไม่รวมตั๋วเครื่องบิน + วีซ่า</td>
-      </tr>
-    </tfoot>
-  </table>
-
-  <div class="note-box" style="margin-top:2rem;">
-    <h4>👶 ค่าใช้จ่ายเด็ก 2 ขวบ</h4>
-    <ul>
-      <li>ที่พัก: ฟรี (นอนกับผู้ใหญ่ / เปลเด็กฟรี)</li>
-      <li>สกี Cable Car: ฟรี (ต่ำกว่า 1 เมตร)</li>
-      <li>Metro: ฟรี</li>
-      <li>อาหาร: กินแบ่งกับผู้ใหญ่ / ซื้อเพิ่มเล็กน้อย</li>
-      <li>เครื่องบิน: ค่าตั๋ว Infant ~10% ของราคาผู้ใหญ่</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== PHOTO SPOTS ===== -->
-<section class="section" id="photos">
-  <div class="section-label">Content</div>
-  <h2 class="section-title">📸 จุดถ่ายรูป / ทำ Content</h2>
-  <p class="section-desc">จุดเช็คอินที่ห้ามพลาด — เตรียมชุดสวยๆ ชาร์จแบตกล้องให้พร้อม!</p>
-
-  <div class="photo-grid">
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1765387195394-2d3fb040867e?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Xiling Snow Mountain" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">⛷️ Xiling Snow Mountain</div>
-        <div class="photo-card-sub">Day 2 — ⭐ Must-Do</div>
-      </div>
-    </div>
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1558963253-97f95e6c45e8?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="IFS Panda" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">🐼 IFS Panda ปีนตึก</div>
-        <div class="photo-card-sub">Day 1 — ⭐ Must-Do</div>
-      </div>
-    </div>
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Luodai Ancient Town" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">🏮 ลั้วไต้ Ancient Town</div>
-        <div class="photo-card-sub">Day 3 — ⭐ Must-Do</div>
-      </div>
-    </div>
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Chengdu Night" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">🌉 Anshun Bridge</div>
-        <div class="photo-card-sub">Day 1 — 🔶 Should-Do</div>
-      </div>
-    </div>
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Jinli Street" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">🏮 Jinli Ancient Street</div>
-        <div class="photo-card-sub">Day 3 — 🔶 Should-Do</div>
-      </div>
-    </div>
-    <div class="photo-card">
-      <img src="https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop" alt="Sichuan Hotpot" loading="lazy">
-      <div class="photo-card-info">
-        <div class="photo-card-title">🍲 Sichuan Hotpot</div>
-        <div class="photo-card-sub">Day 1 — ⭐ Must-Do</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== REFERENCE GALLERY ===== -->
-<section class="section" id="refs">
-  <div class="section-label">Reference</div>
-  <h2 class="section-title">🖼️ บรรยากาศแต่ละสถานที่</h2>
-  <p class="section-desc">รูป reference แนวบรรยากาศ ให้พอเห็นภาพก่อนไป (ไม่ใช่รูปสถานที่จริง 1:1 — รูปจริงถ่ายเองได้จะสวยกว่า!)</p>
-
-  <div class="ref-grid-single">
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
-        <div class="ref-name">⛩️ วัดเหวินซู (Wenshu Monastery)</div>
-        <div class="ref-note">วัด Buddhist เก่าแก่ที่สุดในเฉิงตู — กำแพงแดง, สวนดอกไม้, ชาจีน</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1765387195394-2d3fb040867e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 2 • ⭐ Must-Do</div>
-        <div class="ref-name">⛷️ Xiling Snow Mountain</div>
-        <div class="ref-note">สกีรีสอร์ท 2,200 ม. • 7 Runs • หิมะหนา ก.พ. = Peak Season</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1516351950028-b976f7373d70?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 2 • Activity</div>
-        <div class="ref-name">🎿 เล่นสกี / Snow Play</div>
-        <div class="ref-note">มือใหม่จ้างครู ~1,000-1,500 ฿/ชม. คุ้มมาก เซฟตัวเอง</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1558963253-97f95e6c45e8?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
-        <div class="ref-name">🐼 Chengdu IFS + Taikoo Li</div>
-        <div class="ref-note">แพนด้ายักษ์ปีนตึก IFS ชั้น 7 Sky Garden + ย่านช้อปปิ้ง</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1759722127787-e0955fda4c4a?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 3 • ⭐ Must-Do</div>
-        <div class="ref-name">🏯 ลั้วไต้ Luodai Ancient Town</div>
-        <div class="ref-note">เมืองโบราณ Hakka 1,000+ ปี — ถนนหิน, Street Food, Content เต็มวัน</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1759551329656-29350075620e?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 4 • ⭐ Must-Do</div>
-        <div class="ref-name">🏮 Jinli Ancient Street</div>
-        <div class="ref-note">CNN "ถนนที่สวยที่สุดในโลก 2019" — โคมไฟแดงกลางคืน</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1586058563437-9a0b084696c4?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 1-4 • Walk</div>
-        <div class="ref-name">🛍️ Chunxi Road / Taikoo Li</div>
-        <div class="ref-note">ย่านหลักของทริป — ร้านอาหาร, Shopping, ที่พักทั้งหมดอยู่แถวนี้</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1630479386973-14d82bf78c2f?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 1 • 🔶 Should-Do</div>
-        <div class="ref-name">🌉 Anshun Bridge + ริมแม่น้ำ Jin</div>
-        <div class="ref-note">สะพานโบราณริมแม่น้ำ Jin — เดินเล่นตอนกลางคืนไฟสวย</div>
-      </div>
-    </div>
-
-    <div class="ref-card">
-      <div class="ref-img-lg" style="background-image: url('https://images.unsplash.com/photo-1767354063743-a296165b0685?fm=jpg&q=75&w=1600&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
-      <div class="ref-info">
-        <div class="ref-cat">Day 1 • ⭐ Must-Do</div>
-        <div class="ref-name">🍲 Sichuan Mala Hotpot</div>
-        <div class="ref-note">เผ็ด+ชา เอกลักษณ์ของเฉิงตู — ร้านดัง: 小龙坎, 海底捞</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PACKING TIPS ===== -->
-<section class="section">
-  <div class="section-label">Tips</div>
-  <h2 class="section-title">🎒 สิ่งที่ต้องเตรียม</h2>
-
-  <div class="info-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-    <div class="info-card">
-      <div class="info-card-icon">🧥</div>
-      <div class="info-card-label">เสื้อผ้า</div>
-      <div class="info-card-value">เสื้อขนเป็ด / เสื้อกันหนาว</div>
-      <p style="font-size:0.82rem; color:var(--text-dim); margin-top:6px;">ก.พ. เฉิงตู 2-10°C / บนเขา -6°C • เอาหมวก ถุงมือ ผ้าพันคอด้วย</p>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">👶</div>
-      <div class="info-card-label">สำหรับเด็ก</div>
-      <div class="info-card-value">รถเข็น + เสื้อกันหนาวเด็ก</div>
-      <p style="font-size:0.82rem; color:var(--text-dim); margin-top:6px;">อาหารเด็ก/ขนม • ผ้าอ้อม • ของเล่นระหว่างเดินทาง</p>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">📱</div>
-      <div class="info-card-label">Digital</div>
-      <div class="info-card-value">VPN + WeChat + Alipay</div>
-      <p style="font-size:0.82rem; color:var(--text-dim); margin-top:6px;">จีนบล็อก Google/LINE — ต้องมี VPN • จ่ายเงินผ่าน WeChat Pay / Alipay สะดวก</p>
-    </div>
-    <div class="info-card">
-      <div class="info-card-icon">📷</div>
-      <div class="info-card-label">ถ่ายรูป</div>
-      <div class="info-card-value">กล้อง + ขาตั้ง + Power Bank</div>
-      <p style="font-size:0.82rem; color:var(--text-dim); margin-top:6px;">อากาศหนาวแบตหมดเร็ว — เตรียม Power Bank เยอะๆ</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== IMPORTANT WARNINGS ===== -->
-<section class="section" id="warnings">
-  <div class="section-label" style="background: rgba(244,63,94,0.15); color: var(--must);">⚠️ Must Read</div>
-  <h2 class="section-title">⚠️ ข้อควรระวัง & คำแนะนำสำคัญ</h2>
-  <p class="section-desc">สิ่งที่ต้องรู้ก่อนไปเฉิงตู — เรื่องวีซ่า, เงิน, อาหาร, ความปลอดภัย, สคาม</p>
-
-  <!-- VISA -->
-  <div class="warn-grid">
-    <div class="warn-card critical">
-      <div class="warn-icon">🛂</div>
-      <div class="warn-title">วีซ่า & พาสปอร์ต</div>
-      <ul>
-        <li><strong>คนไทยไปจีน:</strong> ตั้งแต่มี.ค. 2024 ไทย-จีน <strong>ยกเว้นวีซ่า</strong> พำนักได้ 30 วัน (ไม่ต้องขอวีซ่า!)</li>
-        <li>พาสปอร์ตต้องมีอายุเหลือ <strong>อย่างน้อย 6 เดือน</strong></li>
-        <li>พิมพ์ตั๋วเครื่องบิน + โรงแรมเป็นกระดาษไว้ด้วย (ตม.อาจขอดู)</li>
-        <li>เด็ก 2 ขวบต้องมีพาสปอร์ตเป็นของตัวเอง + สูติบัตร (บางครั้ง ตม. ขอดูความสัมพันธ์)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">💰</div>
-      <div class="warn-title">เงิน & การจ่าย</div>
-      <ul>
-        <li><strong>WeChat Pay / Alipay</strong> = วิธีจ่ายหลัก — ร้านส่วนใหญ่ไม่รับเงินสด!</li>
-        <li>ตั้งค่าผูกบัตร <strong>Visa/Mastercard ต่างชาติ</strong> ได้ในแอป Alipay (Tour Card)</li>
-        <li>มีเงินสด <strong>CNY ~1,000-2,000 (~5,000-10,000 ฿)</strong> สำรองไว้ (ตามตลาด/คนขายของตรอกเล็ก)</li>
-        <li>ATM: Bank of China, ICBC ถอนบัตรต่างประเทศได้</li>
-        <li>อัตราแลกเปลี่ยน: 1 CNY ≈ 4.8-5 ฿ (ธ.ค. 2026)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">📱</div>
-      <div class="warn-title">อินเตอร์เน็ต & VPN</div>
-      <ul>
-        <li>จีน <strong>บล็อก Google, Facebook, LINE, Instagram, YouTube, WhatsApp</strong></li>
-        <li>ต้องซื้อ <strong>VPN ล่วงหน้า</strong> ก่อนบิน (ซื้อในจีนไม่ได้) — แนะนำ Astrill, LetsVPN</li>
-        <li>ซื้อซิมที่สนามบิน / eSIM (Airalo) — ไม่ต้องถอด VPN ถ้าใช้ eSIM บางราย</li>
-        <li>WiFi โรงแรมมี แต่ก็ยังต้อง VPN ถ้าจะเข้า Google</li>
-        <li>Map ใช้ <strong>Baidu Maps / Amap</strong> (Google Maps ไม่แม่นในจีน)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card critical">
-      <div class="warn-icon">🌶️</div>
-      <div class="warn-title">อาหารเผ็ด Sichuan</div>
-      <ul>
-        <li>อาหารจริงๆ <strong>เผ็ด+ชา (麻辣 Málà)</strong> เท่านั้น — ไม่ใช่เผ็ดธรรมดา!</li>
-        <li>สั่งหม้อไฟ: บอก <strong>"微辣 Wēi là"</strong> (เผ็ดน้อย) หรือ "鸳鸯锅" (หม้อแบ่ง 2 ช่อง เผ็ด/ไม่เผ็ด)</li>
-        <li><strong>เด็ก 2 ขวบ:</strong> สั่งแยกเป็นช่องน้ำซุปขาวให้ (白汤 Bái tāng) — หรือเอาอาหารเด็กเฉพาะกิจไปด้วย</li>
-        <li>เตรียม <strong>ยาแก้ท้องเสีย (Loperamide), Yakult, น้ำเปล่า</strong></li>
-        <li>ร้านแนะนำ: 小龙坎 Xiaolongkan (จริงจัง), 海底捞 Haidilao (ปลอดภัย+เก้าอี้เด็ก)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">🥶</div>
-      <div class="warn-title">อากาศ & เสื้อผ้า</div>
-      <ul>
-        <li>เฉิงตูในเมือง ก.พ. <strong>2-10°C</strong> ชื้นมาก รู้สึกหนาวกว่าตัวเลข</li>
-        <li>บน Xiling <strong>-6 ถึง 0°C</strong> หนาวจัด ลมแรง</li>
-        <li>เสื้อ: <strong>Heat Tech + ขนเป็ด + กันลม</strong> (3 ชั้น)</li>
-        <li>ต้องมี: <strong>หมวก, ถุงมือกันน้ำ, แว่นกันแดด (snow blindness), รองเท้ากันลื่น</strong></li>
-        <li>เด็ก: เสื้อหิมะเด็ก + ถุงเท้ากันหนาว + หมวกคลุมหู</li>
-        <li>⚠️ เฉิงตูไม่มีแดด 80% ของปี — ผิวแห้งง่าย เตรียม moisturizer</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">🚕</div>
-      <div class="warn-title">การเดินทาง & รถ</div>
-      <ul>
-        <li>Metro ถูกและเร็วที่สุด — ใช้ Alipay/WeChat สแกน QR เข้า</li>
-        <li>Taxi แอป: <strong>DiDi</strong> (ภาษาอังกฤษในแอป) — ห้ามใช้ Taxi เถื่อนที่สนามบิน!</li>
-        <li>ไปสนามบิน <strong>Chengdu Tianfu (TFU)</strong> ใหม่: Metro Line 18 ตรงจากตัวเมือง ~45 นาที</li>
-        <li>สนามบินเก่า <strong>Shuangliu (CTU)</strong>: Metro Line 10</li>
-        <li>เช่ารถไป Xiling: ต้องมีคนขับท้องถิ่น (ต่างชาติขับไม่ได้ ไม่มีใบขับขี่จีน)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card critical">
-      <div class="warn-icon">🚫</div>
-      <div class="warn-title">สคาม & ความปลอดภัย</div>
-      <ul>
-        <li>⚠️ <strong>"Tea House Scam"</strong> รอบ Jinli/Wenshu — คนเข้ามาคุยภาษาอังกฤษแล้วชวนไปชิมชา เรียกเงินหลายพัน</li>
-        <li>⚠️ <strong>"Art Student Scam"</strong> — ขอให้ไปดูแกลเลอรี่ แล้วกดดันให้ซื้อภาพแพง</li>
-        <li>⚠️ <strong>Taxi เถื่อนสนามบิน</strong> — ใช้ DiDi หรือ Taxi official เท่านั้น</li>
-        <li>เฉิงตูค่อนข้างปลอดภัย แต่ระวังล้วงกระเป๋าที่ตลาด/สถานีรถไฟ</li>
-        <li>เบอร์ฉุกเฉิน: <strong>110 (ตำรวจ), 120 (รถพยาบาล), 119 (ดับเพลิง)</strong></li>
-        <li>สถานทูตไทย ปักกิ่ง: <strong>+86-10-6532-1749</strong></li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">⛷️</div>
-      <div class="warn-title">สกี Xiling — ข้อควรรู้</div>
-      <ul>
-        <li>มือใหม่: <strong>จ้างครูสกี ~200-300 CNY/ชม. (~1,000-1,500 ฿/ชม.)</strong> (คุ้มมาก เซฟตัวเอง)</li>
-        <li>เช่าอุปกรณ์แล้วรวมหมวกกันน็อก — <strong>ต้องใส่!</strong></li>
-        <li>วันเข้าสกีเยอะที่สุด: ส.-อา. + วันหยุดจีน — คิวยาว</li>
-        <li>บัตรสกีมีมัดจำอุปกรณ์ ~500 CNY (~2,500 ฿) — รับคืนเมื่อคืนอุปกรณ์ครบ</li>
-        <li>💡 ประกันอุบัติเหตุ — ซื้อ <strong>Travel Insurance</strong> ที่คุ้มสกี (AXA, Chubb)</li>
-        <li>เด็ก 2 ขวบ: มี Snow Play Area แยก ปลอดภัย ไม่ต้องสกี</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">👶</div>
-      <div class="warn-title">เด็ก 2 ขวบ — ควรรู้</div>
-      <ul>
-        <li><strong>รถเข็น:</strong> พื้นที่เฉิงตูเดินดี — รถเข็นใช้ได้ (ยกเว้น Luodai บางซอยหิน)</li>
-        <li><strong>ที่เปลี่ยนผ้าอ้อม:</strong> ห้างใหญ่มี (IFS, Taikoo Li, Mercure Hotel)</li>
-        <li>เอานมผง + น้ำร้อน (ทุกโรงแรม/ร้าน 7-11 มีกาต้มน้ำ)</li>
-        <li>ที่ Xiling อย่าพาเด็กขึ้น Cable Car นานเกิน — แรงกดอากาศ</li>
-        <li>โรงพยาบาลเด็ก: <strong>Chengdu Women's & Children's Hospital</strong> (24/7)</li>
-        <li>เตรียม: ยาลดไข้เด็ก, Hand Sanitizer, หน้ากากเด็ก (PM2.5 เฉิงตูสูง)</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">📸</div>
-      <div class="warn-title">ถ่ายรูป / Content</div>
-      <ul>
-        <li>ที่วัดห้ามถ่ายรูปในห้องพระประธาน (ดูป้าย 禁止拍照)</li>
-        <li>ขาตั้ง / Drone: ไม่แนะนำ — โดนห้ามหลายที่</li>
-        <li>เตรียม <strong>Power Bank 20,000mAh+</strong> (ขึ้นเครื่อง max 100Wh)</li>
-        <li>💡 ตอน Golden Hour (เช้า 7-8 / เย็น 17-18) แสงสวยที่สุด</li>
-        <li>Backup รูปทุกวันใส่ cloud (ผ่าน VPN) กันกล้อง/การ์ดหาย</li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">🗣️</div>
-      <div class="warn-title">ภาษา & Communication</div>
-      <ul>
-        <li>คนเฉิงตู <strong>พูดอังกฤษน้อย</strong> — โหลด Google Translate offline / Baidu Translate</li>
-        <li>Screenshot ที่อยู่ภาษาจีนก่อน (สำหรับ Taxi)</li>
-        <li>คำสำคัญ: <br>
-          • 你好 Nǐ hǎo (สวัสดี) <br>
-          • 谢谢 Xièxiè (ขอบคุณ) <br>
-          • 多少钱 Duōshǎo qián (เท่าไหร่) <br>
-          • 不要辣 Bù yào là (ไม่เอาเผ็ด) <br>
-          • 卫生间 Wèishēngjiān (ห้องน้ำ)
-        </li>
-      </ul>
-    </div>
-
-    <div class="warn-card">
-      <div class="warn-icon">🎒</div>
-      <div class="warn-title">สิ่งของห้ามลืม</div>
-      <ul>
-        <li>✅ Adapter 3-pin (จีนใช้ปลั๊กแบน 2-3 ขา + กลม)</li>
-        <li>✅ Power Bank, สาย charge, หัว charge USB-C</li>
-        <li>✅ ยาประจำตัว + ยาแก้ท้องเสีย + ยาแก้แพ้</li>
-        <li>✅ Lip balm, hand cream (เฉิงตูอากาศแห้งมาก ก.พ.)</li>
-        <li>✅ ถุงร้อน / แผ่นทำความร้อน (เอาบนเขา)</li>
-        <li>✅ ถุงใส่ของเปียก / ถุงขยะกันรั่ว</li>
-        <li>✅ หมวก กันแดด + แว่นกันแดด (หิมะสะท้อนแสง)</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="big">🐼❄️</div>
-  <p>Chengdu × Xiling Snow Mountain — February 2027</p>
-  <p style="margin-top:0.5rem;">ผู้ใหญ่ 4 + เด็ก 1 • 5 วัน 4 คืน</p>
-  <p style="margin-top:1.5rem; font-size:0.7rem; color: rgba(255,255,255,0.2);">* ราคาประมาณการ อาจเปลี่ยนแปลงตามอัตราแลกเปลี่ยนและ season</p>
-</footer>
-
+const IT=["Day,Date,Time,Activity,Note"].concat(D.flatMap((d,i)=>d.s.map(r=>[i+1,"2027-02-"+(15+i),r[0],r[1],r[2]].map(v=>/[,"]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v).join(",")))).join("\n");
+const EX=`Day,Category,Item,CNY_Group,Pax,CNY_per_person,THB_per_person,Note
+0,ตั๋วเครื่องบิน,BKK-TFU 3U3938 / TFU-BKK MU7221,-,1,-,13183,Per person
+1,ค่าเดินทาง,TFU to Hotel (Didi 2 cars),300,4,75,375,
+1,ค่าเดินทาง,Didi in city,60,4,15,75,
+1,ค่ากิน,Breakfast + Sichuan lunch + Hotpot,800,4,200,1000,
+1,ที่พัก,Chengdu Hotel N1 (2 rooms),840,4,210,1050,
+2,ค่าเดินทาง,Didi 2 cars + train Xipu-Lidui Park round trip,380,4,95,475,
+3,ค่าเดินทาง,MPV charter 2 days (D3-D4) local agency,2800,4,700,3500,Incl. driver lodging - confirm
+2,ค่าเข้าชม,Dujiangyan ticket + shuttle,400,4,100,500,
+2,ค่ากิน,Lunch + Dinner + tea,720,4,180,900,
+2,ที่พัก,Chengdu Hotel N2 (2 rooms),840,4,210,1050,
+3,ค่าเข้าชม,Xiling ticket + cable car + shuttle,960,4,240,1200,Kids under 1.2m free
+3,ค่ากิน,Lunch mountain + Dinner Wawu,760,4,190,950,
+3,ที่พัก,Wawu Hotel N3 (2 rooms),900,4,225,1125,
+4,ค่าเข้าชม,Wawu ticket + 2 cable cars,960,4,240,1200,Estimate
+4,ค่าเดินทาง,Walk/Didi in city,40,4,10,50,
+4,ค่ากิน,Lunch Wawu + Chuanchuan,760,4,190,950,
+4,ที่พัก,Chengdu Hotel N4 (2 rooms),840,4,210,1050,
+5,ค่าเดินทาง,Hotel to Luodai to TFU (MPV half day),800,4,200,1000,
+5,กิจกรรม,Costume + makeup,800,4,200,1000,
+5,ค่ากิน,Breakfast + Lunch + Hakka dinner,720,4,180,900,
+-,ค่าเดินทาง,Metro/Misc,40,4,10,50,
+OPTION,ที่พัก,Extra night 14 Feb (1 room),420,4,105,525,Optional
+OPTION,สกี Xiling,Ski 2h + suit + 1h coach,600,1,600,3000,Estimate
+OPTION,สกี Wawu,Ski 1h incl. equipment,80,1,80,400,
+OPTION,ค่าเข้าชม,Riyueping cable car,98,1,98,490,Optional`;
+const msg=document.getElementById("msg");
+const cp=(txt,name)=>{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="คัดลอก"+name+"แล้ว วางใน Google Sheet ได้เลย"},()=>{msg.textContent="คัดลอกไม่ได้ในหน้านี้ ลองเปิดหน้าเว็บในเบราว์เซอร์แล้วกดอีกครั้ง"})};
+document.getElementById("cpI").addEventListener("click",()=>cp(IT,"ตารางแผนเที่ยว"));
+document.getElementById("cpE").addEventListener("click",()=>cp(EX,"ตารางค่าใช้จ่าย"));
+}
+</script>
 </body>
 </html>
