@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chengdu Snow Trip 2027</title>
-<meta name="claude:search" content="A one-page travel itinerary for a 5-day, 4-night winter trip to Chengdu and two snow mountains, written in Thai. Each day has an animated illustrated banner and every time slot has a drawn icon and a link to real photos, plus flights, a per-person budget with bars, ski options, spicy Sichuan food, photo spots and copy buttons for spreadsheet CSV. Looks like an illustrated travel brochure with falling snow and a red route line.">
+<meta name="claude:search" content="A one-page travel itinerary for a 5-day, 4-night winter trip to Chengdu and two snow mountains, written in Thai. It shows simulated seat maps for both flights. Each day has an animated illustrated banner and every time slot has a drawn icon and a link to real photos, plus flights, a per-person budget with bars, ski options, spicy Sichuan food, photo spots and copy buttons for spreadsheet CSV. Looks like an illustrated travel brochure with falling snow and a red route line.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -99,10 +99,10 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 </header>
 <nav class="route" aria-label="เส้นทาง">
   <svg preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="3" x2="100%" y2="3"/></svg>
-  <a class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>วัด + สะพาน</small></a>
-  <a class="stop" href="#d2"><span class="dot">2</span><b>ตูเจียงเยี่ยน</b><small>ไปเช้าเย็นกลับ</small></a>
-  <a class="stop snow" href="#d3"><span class="dot">3</span><b>Xiling ❄</b><small>→ ค้าง Wawu</small></a>
-  <a class="stop snow" href="#d4"><span class="dot">4</span><b>Wawu ❄</b><small>→ เฉินตู</small></a>
+  <a class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>วัด + ซอยกว้างแคบ</small></a>
+  <a class="stop snow" href="#d2"><span class="dot">2</span><b>Xiling ❄</b><small>→ ค้าง Wawu</small></a>
+  <a class="stop snow" href="#d3"><span class="dot">3</span><b>Wawu ❄</b><small>→ เฉินตู</small></a>
+  <a class="stop" href="#d4"><span class="dot">4</span><b>ตูเจียงเยี่ยน</b><small>วันสำรองอากาศ</small></a>
   <a class="stop" href="#d5"><span class="dot">5</span><b>IFS + Luodai</b><small>บินกลับ 22:05</small></a>
 </nav>
 
@@ -115,6 +115,21 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 .pass .c{font-size:14px;color:var(--mut)}
 .pass .ar{color:var(--red);font-size:24px}
 .pass .r{text-align:right;padding-right:14px}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:22px}
+.plane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;animation:rise .6s ease both}
+.plane h3{font-size:18px;margin-bottom:2px}
+.plane .sub{font-size:14px;color:var(--mut);margin-bottom:12px}
+.cabin{margin:0 auto;max-width:330px;border:2px solid var(--line);border-radius:140px 140px 22px 22px;padding:56px 14px 14px;position:relative;background:var(--bg)}
+.cabin::before{content:"หัวเครื่อง ▲";position:absolute;top:18px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut)}
+.srow{display:grid;grid-template-columns:2.2em repeat(3,minmax(0,1fr)) 1.6em repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
+.srow.hd{font-size:13px;color:var(--mut);text-align:center;margin-bottom:8px}
+.rn{font:600 13px Prompt,sans-serif;color:var(--mut);text-align:center}
+.st{aspect-ratio:1;border-radius:8px 8px 5px 5px;background:color-mix(in srgb,var(--mut) 16%,var(--bg));border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.st.on{background:var(--red);border-color:var(--red);color:#fff;font:700 13px Prompt,sans-serif;animation:pop .5s ease both}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.win{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;margin:0 2.4em 6px;}
+.plane ul{margin:12px 0 0;padding-left:18px;font-size:14px}
+.plane li{margin:3px 0}
 .note{font-size:14px;color:var(--mut);margin-top:12px}
 </style>
 <section class="band" id="flights"><div class="wrap">
@@ -127,6 +142,9 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
       <div><div class="t">22:05</div><div class="c">TFU T1</div></div><div class="ar">✈</div><div class="r"><div class="t">00:25</div><div class="c">BKK · 20 Feb</div></div></div>
   </div>
   <p class="note">ออกจากบ้านคืนวันอาทิตย์ 14 Feb · ถึงไทย 00:25 คืนวันศุกร์ เตรียมรถกลับบ้านไว้ · ถือขึ้นเครื่อง 8 kg + โหลด 23 kg ต่อคน · ยกเลิกเริ่ม ฿3,000 เปลี่ยนเริ่ม ฿1,500</p>
+  <h3 style="margin-top:26px;font-size:clamp(20px,2.4vw,24px)">ที่นั่งบนเครื่อง</h3>
+  <div class="seats" id="seats"></div>
+  <p class="note">ผังจำลองเพื่อให้เห็นตำแหน่ง ไม่ใช่ผังจริงของสายการบิน · ตัวอักษรฝั่งขวาและตำแหน่งปีกหรือทางออกฉุกเฉินอาจต่างจากเครื่องจริง · ถ้าแถวไหนเป็นทางออกฉุกเฉิน เด็กจะนั่งแถวนั้นไม่ได้ ควรเช็กในแอปตอนเลือกที่นั่ง</p>
 </div></section>
 
 <style>
@@ -174,7 +192,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 </style>
 <section class="band" id="plan" style="background:var(--card)"><div class="wrap">
   <h2>แผนรายวัน</h2>
-  <p class="lead">ทุกวันเริ่มประมาณ 09:00–10:00 มีเวลาแต่งตัว 1 ชม. ยกเว้น Day 1 ที่เครื่องลงตี 5 · Day 3 ออก 08:30 เพราะขับไกล · Day 5 ไฟลต์ 22:05 เที่ยวได้เต็มวันแบบไม่รีบ · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
+  <p class="lead">ทุกวันเริ่มประมาณ 09:00–10:00 มีเวลาแต่งตัว 1 ชม. ยกเว้น Day 1 ที่เครื่องลงตี 5 · Day 2 ออก 08:30 เพราะขับไกล · Day 5 ไฟลต์ 22:05 เที่ยวได้เต็มวันแบบไม่รีบ · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
   <div class="days" id="days"></div>
 </div></section>
 
@@ -235,11 +253,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <section class="band" id="stay" style="background:var(--ice)"><div class="wrap">
   <h2>ที่พักและรถ</h2>
-  <p class="lead">จอง 2 ห้อง ห้องละไม่เกิน 3,000 ฿/คืน · ใช้โรงแรมเฉินตูเป็นฐาน ย้ายออกแค่คืนไป Wawu (ฝากกระเป๋าใหญ่ไว้ที่โรงแรม) · D2 Didi + รถไฟ · D3–D4 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ ไม่ต้องใช้ Child Seat</p>
+  <p class="lead">จอง 2 ห้อง ห้องละไม่เกิน 3,000 ฿/คืน · ใช้โรงแรมเฉินตูเป็นฐาน ย้ายออกแค่คืนไป Wawu (ฝากกระเป๋าใหญ่ไว้ที่โรงแรม) · D2–D3 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ · D4 Didi + รถไฟ ไม่ต้องใช้ Child Seat</p>
   <div class="stays">
     <div class="box"><h3>N1 · เฉินตู</h3><div class="p">~2,100 ฿</div>Chunxi Road / Taikoo Li · ขอ Early Check-in</div>
-    <div class="box"><h3>N2 · เฉินตู</h3><div class="p">~2,100 ฿</div>โรงแรมเดิม ไม่ต้องย้าย</div>
-    <div class="box"><h3>N3 · ตีนเขา Wawu</h3><div class="p">~2,250 ฿</div>แถว Yanu Lake · แบกแค่กระเป๋าใบเล็ก</div>
+    <div class="box"><h3>N2 · ตีนเขา Wawu</h3><div class="p">~2,250 ฿</div>แถว Yanu Lake · แบกแค่กระเป๋าใบเล็ก</div>
+    <div class="box"><h3>N3 · เฉินตู</h3><div class="p">~2,100 ฿</div>โรงแรมเดิม รับกระเป๋าใหญ่คืน</div>
     <div class="box"><h3>N4 · เฉินตู</h3><div class="p">~2,100 ฿</div>โรงแรมเดิม · เดินไป IFS ได้ · ฝากกระเป๋าวันสุดท้าย</div>
   </div>
   <p class="note">ราคาต่อห้องต่อคืน · Option: จองห้อง 1 ห้องตั้งแต่คืน 14 Feb ไว้อาบน้ำและงีบทันทีที่ถึง +525 ฿/คน</p>
@@ -255,7 +273,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div><h2>ของกิน</h2><p class="lead">สายเผ็ดสั่งได้เต็มที่: เผ็ดกลาง <b>中辣</b> · เผ็ดมาก <b>特辣</b> (tè là) · สั่งแยกให้น้อง: <b>不要辣</b> (bú yào là)</p>
     <ul class="list">
       <li><b>หม้อไฟน้ำแดงเผ็ดชา 红汤火锅</b> <span>— D1 ใช้หม้อ 2 ช่อง ฝั่งแดงจัดเต็ม ฝั่งน้ำใสไว้ให้น้อง</span></li>
-      <li><b>ชวนชวน 串串</b> <span>— D4 เย็น แถว Chunxi สั่งน้ำซุปแดง</span></li>
+      <li><b>ชวนชวน 串串</b> <span>— D3 เย็น แถว Chunxi สั่งน้ำซุปแดง</span></li>
       <li><b>เต้าหู้หม่าโผ 麻婆豆腐</b> <span>— ร้านต้นตำรับ Chen Mapo 陈麻婆</span></li>
       <li><b>ไก่โบ๋โบ๋ 钵钵鸡 · ไก่ราดน้ำมันพริก 口水鸡</b> <span>— ของว่าง Wenshu Fang</span></li>
       <li><b>หัวกระต่ายเผ็ด 麻辣兔头</b> <span>— ของขึ้นชื่อเฉินตู สายลุยต้องลอง</span></li>
@@ -269,10 +287,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div><h2>จุดถ่ายรูป</h2><p class="lead">ช่วงนี้หลังตรุษจีน โคมไฟน่าจะยังแขวนอยู่</p>
     <ul class="list">
       <li><b>กำแพงแดงวัดเหวินซู + โคมไฟ</b> <span>— D1 17:30</span></li>
-      <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 20:00</span></li>
-      <li><b>สะพานแขวน Anlan · สะพาน Nanqiao</b> <span>— D2</span></li>
-      <li><b>ลานหิมะ Yingxue Square</b> <span>— D3 Xiling</span></li>
-      <li><b>ป่าสนเกาะน้ำแข็ง · น้ำตกน้ำแข็ง</b> <span>— D4 Wawu</span></li>
+      <li><b>ซอยกว้างแคบ ช่วงพลบค่ำ</b> <span>— D1 18:15</span></li>
+      <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 20:30</span></li>
+      <li><b>สะพานแขวน Anlan · สะพาน Nanqiao</b> <span>— D4</span></li>
+      <li><b>ลานหิมะ Yingxue Square</b> <span>— D2 Xiling</span></li>
+      <li><b>ป่าสนเกาะน้ำแข็ง · น้ำตกน้ำแข็ง</b> <span>— D3 Wawu</span></li>
       <li><b>แพนด้าปีนตึก IFS · Taikoo Li</b> <span>— D5 สาย</span></li>
       <li><b>บ้านดิน Hakka · Guangdong Guild Hall</b> <span>— D5 บ่าย แต่งชุดฮั่นฝู แสงเย็น</span></li>
     </ul></div>
@@ -292,10 +311,10 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;border-top:1px
 <section class="band" id="tips" style="background:var(--card)"><div class="wrap">
   <h2>ข้อควรระวัง</h2>
   <div class="tips">
-    <div class="box"><h3>Wawu</h3>ปิดรับคนเข้า 14:00 · กระเช้าปิดซ่อมทุกวันพุธ จึงไปวันพฤหัส · ราคากระเช้าเป็นประมาณการ ควรเช็กใน Trip.com/Klook</div>
+    <div class="box"><h3>Wawu</h3>วันพุธ 17 Feb กระเช้าซ่อมบำรุง ห้ามเข้าหลัง 13:00 หยุดวิ่ง 16:00 (วันปกติปิดรับ 14:00) · ราคากระเช้าเป็นประมาณการ ควรเช็กใน Trip.com/Klook</div>
     <div class="box"><h3>Xiling</h3>ถ้าไม่มีหิมะตกใหม่ ลานสกีอาจผสมหิมะเทียม อยากได้หิมะธรรมชาติให้ขึ้น Riyueping · เด็กสูงไม่เกิน 1.2 ม. ไม่เสียค่าตั๋วและกระเช้า</div>
     <div class="box"><h3>วันสุดท้าย</h3>จองคิวร้านเช่าชุดที่ Luodai รอบบ่ายผ่าน Dianping/Meituan · ฝากกระเป๋าที่โรงแรมช่วงเช้า · ออกจาก Luodai ไม่เกิน 19:00 · ถึงไทย 00:25 เตรียมรถกลับบ้านไว้</div>
-    <div class="box"><h3>ทั่วไป</h3>ผูกบัตรไทยกับ Alipay/WeChat Pay · D2 จองตั๋วรถไฟ Xipu ⇄ Lidui Park บน Trip.com · บนเขาติดลบ เตรียมถุงมือ หมวก และรองเท้ากันลื่นให้น้อง</div>
+    <div class="box"><h3>ทั่วไป</h3>ผูกบัตรไทยกับ Alipay/WeChat Pay · D4 จองตั๋วรถไฟ Xipu ⇄ Lidui Park บน Trip.com · บนเขาติดลบ เตรียมถุงมือ หมวก และรองเท้ากันลื่นให้น้อง</div>
   </div>
   <h2 style="margin-top:32px">ลง Google Sheet</h2>
   <p class="lead">กด Copy → วางที่ช่อง A1 → Data → Split text to columns (คั่นด้วย Comma)</p>
@@ -360,12 +379,31 @@ const D=[
 ["07:30","ฝากกระเป๋า แล้วกินมื้อเช้า (抄手 / 甜水面)","ขอ Early Check-in ไว้ตอนจอง","food","成都 红油抄手 甜水面"],
 ["09:00","วัดเหวินซู ช่วงเช้าคนน้อย จิบชาในวัด","เข้าฟรี · แต่งตัวสบาย ๆ","temple","Wenshu Monastery Chengdu"],
 ["11:30","มื้อกลางวันอาหารเสฉวนแถว Wenshu Fang (ไก่ราดน้ำมันพริก 口水鸡 / บะหมี่ตันตัน 担担面 / เกี๊ยว 钟水饺)","สายเผ็ดจัดได้เต็มที่","food","成都 川菜 口水鸡 担担面"],
-["13:00","เช็กอิน แล้วงีบชดเชยไฟลต์ดึก","","bed",""],
+["13:00","เช็กอิน แล้วงีบชดเชยไฟลต์ดึก","งีบให้เต็มที่ พรุ่งนี้ออก 08:30","bed",""],
 ["16:30","แต่งตัว","1 ชม.","dress",""],
 ["17:30","Wenshu Fang: กำแพงแดง + โคมไฟ","แสงเย็นถ่ายรูปสวย","camera","文殊坊 红墙 灯笼"],
-["18:30","หม้อไฟน้ำแดงเผ็ดชา (หม้อ 2 ช่อง)","ฝั่งน้ำใสให้น้อง","hotpot","成都 红汤火锅"],
-["20:00","สะพาน Anshun + ริมแม่น้ำ Jinjiang","21:30 กลับโรงแรม","bridge","Anshun Bridge Chengdu night","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNjbUyUmwRPCDLe1iUqv-An7K3cyH5E3SB0u1cxsf8JfkLx6pv-Zw0-HQg&s=10"]]},
-{id:"d2",t:"Day 2 · ตูเจียงเยี่ยน ไปเช้าเย็นกลับ",dt:"Tue 16 Feb",st:"ค้าง: เฉินตู (โรงแรมเดิม)",s:[
+["18:15","ซอยกว้างแคบ (Kuanzhai Alley) ช่วงพลบค่ำ โคมไฟเปิด","Didi จาก Wenshu Fang ~15 นาที","camera","宽窄巷子 夜景"],
+["19:00","หม้อไฟน้ำแดงเผ็ดชาแถวซอยกว้างแคบ (หม้อ 2 ช่อง)","ฝั่งน้ำใสให้น้อง","hotpot","成都 红汤火锅"],
+["20:30","สะพาน Anshun + ริมแม่น้ำ Jinjiang","Didi ~15–20 นาที · 21:30 กลับโรงแรม · ถ้าน้องง่วงข้ามได้ พรุ่งนี้ออก 08:30","bridge","Anshun Bridge Chengdu night","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNjbUyUmwRPCDLe1iUqv-An7K3cyH5E3SB0u1cxsf8JfkLx6pv-Zw0-HQg&s=10"]]},
+{id:"d2",b:"d3",t:"Day 2 · ❄ Xiling → Wawu",dt:"Tue 16 Feb",st:"ค้าง: ตีนเขา Wawu",s:[
+["07:30","แต่งตัว เช็กเอาต์ ฝากกระเป๋าใหญ่ไว้ที่โรงแรม","แบกไปแค่กระเป๋าใบเล็กสำหรับ 1 คืน","dress",""],
+["08:30","ออกจากเฉินตูไป Xiling","~2.5 ชม. · เริ่มเหมารถพร้อมคนขับ 2 วัน (D2–D3)","car",""],
+["11:00","กระเช้า Yuanyang → ลานสกี Yingxue","","cable","西岭雪山 鸳鸯池索道"],
+["11:30","สกี (Option) หรือเล่นหิมะ เลื่อนหิมะ ห่วงยาง","","ski","西岭雪山 滑雪场","https://res.klook.com/image/upload/c_crop,h_800,w_1280,x_0,y_29,z_0.1/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/agyusalja6dq0zetbfly.jpg"],
+["13:00","มื้อกลางวันบนเขา","","food",""],
+["14:00","เล่นหิมะ ถ่ายรูป","อยากได้หิมะธรรมชาติแน่ ๆ ให้ขึ้น Riyueping","snow","西岭雪山 映雪广场 雪景"],
+["15:30","ขับไป Wawu","~3 ชม. น้องนอนบนรถได้","car",""],
+["18:30","เช็กอินแถว Yanu Lake + มื้อเย็น","บางโรงแรมมีน้ำพุร้อน","lake","雅女湖 瓦屋山 冬天"]]},
+{id:"d3",b:"d4",t:"Day 3 · ❄ Wawu → เฉินตู",dt:"Wed 17 Feb",st:"ค้าง: เฉินตู (โรงแรมเดิม)",s:[
+["08:30","ไปประตูทางเข้า Wawu","วันพุธ: ห้ามเข้าหลัง 13:00 · กระเช้าหยุดวิ่ง 16:00","car",""],
+["09:00","กระเช้า Jinhuaqiao → Gufoping ขึ้นยอด","","cable","瓦屋山 索道 雪","https://ak-d.tripcdn.com/images/1mi6a224x9bdye71e3BCF.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E"],
+["10:00","ป่าสนเกาะน้ำแข็ง น้ำตกน้ำแข็ง ทะเลหมอก","ยอด ~2,830 ม.","frost","瓦屋山 雾凇 冰瀑"],
+["11:30","Xiang'er Villa: เล่นหิมะ หรือสกี","สกี 80 CNY/ชม.","ski","瓦屋山 象耳山庄 滑雪"],
+["13:00","มื้อกลางวัน","","food",""],
+["14:30","ลงเขา ขับกลับเฉินตู","ต้องลงเขาก่อน 15:30 · ~3 ชม. · จบเหมารถ","car",""],
+["18:00","กลับเข้าโรงแรมเดิม รับกระเป๋าใหญ่ พักผ่อน","","bed",""],
+["19:30","ชวนชวนใกล้โรงแรม + เดินเล่น Chunxi Road ตอนกลางคืน","พรุ่งนี้เริ่มสาย ไม่ต้องรีบ","hotpot","成都 串串香"]],pb:"วันพุธกระเช้า Wawu ซ่อมบำรุงประจำสัปดาห์ หยุดขายตั๋ว/ห้ามเข้า 13:00 และหยุดวิ่ง 16:00 แผนนี้เข้า 09:00 ลงเขา 14:30 ยังทันสบาย ๆ"},
+{id:"d4",b:"d2",t:"Day 4 · ตูเจียงเยี่ยน ไปเช้าเย็นกลับ",dt:"Thu 18 Feb",st:"ค้าง: เฉินตู (โรงแรมเดิม)",s:[
 ["09:00","แต่งตัว กินมื้อเช้า","วันนี้ไม่ต้องขนกระเป๋า","dress",""],
 ["10:00","Didi 2 คันไปสถานี Xipu (犀浦)","~35–45 นาที","car",""],
 ["10:50","รถไฟ Xipu → Lidui Park (离堆公园)","~20–30 นาที · ¥10–15/คน · จองบน Trip.com ด้วยพาสปอร์ต","train",""],
@@ -373,25 +411,7 @@ const D=[
 ["13:00","Dujiangyan: ปากปลา Yuzui, สะพานแขวน Anlan, วัด Erwang","ตั๋ว 80 CNY · จากสถานีเดิน ~1.2 กม. หรือแท็กซี่ 10 นาที","river","Dujiangyan Irrigation System Anlan Bridge"],
 ["17:00","เดินเล่น Guanxian Old Town","","camera","灌县古城"],
 ["18:30","ไฟสะพาน Nanqiao (Option)","","bridge","都江堰 南桥 夜景"],
-["19:15","รถไฟกลับ Xipu แล้ว Didi เข้าโรงแรม","ถึงโรงแรม ~20:30 · รถไฟเที่ยวสุดท้าย ~21:00","train",""]]},
-{id:"d3",t:"Day 3 · ❄ Xiling → Wawu",dt:"Wed 17 Feb",st:"ค้าง: ตีนเขา Wawu",s:[
-["07:30","แต่งตัว เช็กเอาต์ ฝากกระเป๋าใหญ่ไว้ที่โรงแรม","แบกไปแค่กระเป๋าใบเล็กสำหรับ 1 คืน","dress",""],
-["08:30","ออกจากเฉินตูไป Xiling","~2.5 ชม. · เริ่มเหมารถพร้อมคนขับ 2 วัน (D3–D4)","car",""],
-["11:00","กระเช้า Yuanyang → ลานสกี Yingxue","","cable","西岭雪山 鸳鸯池索道"],
-["11:30","สกี (Option) หรือเล่นหิมะ เลื่อนหิมะ ห่วงยาง","","ski","西岭雪山 滑雪场","https://res.klook.com/image/upload/c_crop,h_800,w_1280,x_0,y_29,z_0.1/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/agyusalja6dq0zetbfly.jpg"],
-["13:00","มื้อกลางวันบนเขา","","food",""],
-["14:00","เล่นหิมะ ถ่ายรูป","อยากได้หิมะธรรมชาติแน่ ๆ ให้ขึ้น Riyueping","snow","西岭雪山 映雪广场 雪景"],
-["15:30","ขับไป Wawu","~3 ชม. น้องนอนบนรถได้","car",""],
-["18:30","เช็กอินแถว Yanu Lake + มื้อเย็น","บางโรงแรมมีน้ำพุร้อน","lake","雅女湖 瓦屋山 冬天"]]},
-{id:"d4",t:"Day 4 · ❄ Wawu → เฉินตู",dt:"Thu 18 Feb",st:"ค้าง: เฉินตู",s:[
-["08:30","ไปประตูทางเข้า Wawu","ปิดรับคนเข้า 14:00","car",""],
-["09:00","กระเช้า Jinhuaqiao → Gufoping ขึ้นยอด","","cable","瓦屋山 索道 雪","https://ak-d.tripcdn.com/images/1mi6a224x9bdye71e3BCF.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E"],
-["10:00","ป่าสนเกาะน้ำแข็ง น้ำตกน้ำแข็ง ทะเลหมอก","ยอด ~2,830 ม.","frost","瓦屋山 雾凇 冰瀑"],
-["11:30","Xiang'er Villa: เล่นหิมะ หรือสกี","สกี 80 CNY/ชม.","ski","瓦屋山 象耳山庄 滑雪"],
-["13:00","มื้อกลางวัน","","food",""],
-["14:30","ขับกลับเฉินตู","~3 ชม. · จบเหมารถ","car",""],
-["18:00","กลับเข้าโรงแรมเดิม รับกระเป๋าใหญ่ พักผ่อน","","bed",""],
-["19:30","ชวนชวนใกล้โรงแรม + เดินเล่น Chunxi Road ตอนกลางคืน","IFS ย้ายไปพรุ่งนี้ ไม่ต้องรีบ","hotpot","成都 串串香"]]},
+["19:15","รถไฟกลับ Xipu แล้ว Didi เข้าโรงแรม","ถึงโรงแรม ~20:30 · รถไฟเที่ยวสุดท้าย ~21:00","train",""]],pb:"วันสำรองอากาศ: ถ้าวันที่ 16–17 ถนนขึ้นเขาปิดหรือไม่มีหิมะ สลับเอาวันนี้ไปเล่นหิมะแทน แล้วย้าย Dujiangyan ไปวันที่ 16 (ต้องแจ้งร้านเหมารถเลื่อนวันด้วย)"},
 {id:"d5",t:"Day 5 · IFS → Luodai → บินกลับ",dt:"Fri 19 Feb",st:"บินกลับ 22:05",s:[
 ["09:00","ตื่นสาย กินมื้อเช้า","วันนี้ไม่ต้องรีบ","food",""],
 ["10:00","แต่งตัว เช็กเอาต์ ฝากกระเป๋าไว้ที่โรงแรม","ทำ Online Check-in","dress",""],
@@ -406,9 +426,16 @@ const D=[
 ["22:05","บินกลับ BKK (MU7221)","ถึง 00:25 วันที่ 20","plane",""]],pb:"Plan B: ถ้าร้านเช่าชุดที่จองปิดเร็ว (บางร้านปิด ~18:00) ให้สลับ ไป Luodai ช่วงเช้า 10:30 แล้วกลับมาเดิน IFS ตอนบ่าย ออกไปสนามบิน 19:00"}];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ph=q=>q?`<br><a class="ph" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}" target="_blank" rel="noopener">ดูรูปจริง ↗</a>`:"";
-document.getElementById("days").innerHTML=D.map((d,i)=>`<article class="day" id="${d.id}" style="animation-delay:${i*.08}s"><div class="ban"><svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BAN[d.id]}</svg><div class="tag"><h3>${esc(d.t)}</h3><span class="dt">${esc(d.dt)}</span></div><span class="stay">${esc(d.st)}</span></div><ol class="sched">${d.s.map(r=>`<li><span class="tm">${r[0]}</span><span class="ic ${CAT[r[3]]}"><svg aria-hidden="true"><use href="#i-${r[3]}"/></svg></span><span class="tx">${esc(r[1])}${r[2]?`<span class="nt">${esc(r[2])}</span>`:""}${r[5]?`<img class="pic" src="${esc(r[5])}" alt="${esc(r[1])}" loading="lazy" referrerpolicy="no-referrer">`:""}${ph(r[4])}</span></li>`).join("")}</ol>${d.pb?`<div class="planb">${esc(d.pb)}</div>`:""}</article>`).join("");
+document.getElementById("days").innerHTML=D.map((d,i)=>`<article class="day" id="${d.id}" style="animation-delay:${i*.08}s"><div class="ban"><svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BAN[d.b||d.id]}</svg><div class="tag"><h3>${esc(d.t)}</h3><span class="dt">${esc(d.dt)}</span></div><span class="stay">${esc(d.st)}</span></div><ol class="sched">${d.s.map(r=>`<li><span class="tm">${r[0]}</span><span class="ic ${CAT[r[3]]}"><svg aria-hidden="true"><use href="#i-${r[3]}"/></svg></span><span class="tx">${esc(r[1])}${r[2]?`<span class="nt">${esc(r[2])}</span>`:""}${r[5]?`<img class="pic" src="${esc(r[5])}" alt="${esc(r[1])}" loading="lazy" referrerpolicy="no-referrer">`:""}${ph(r[4])}</span></li>`).join("")}</ol>${d.pb?`<div class="planb">${esc(d.pb)}</div>`:""}</article>`).join("");
 
 for(const im of document.querySelectorAll("img.pic")){const drop=()=>im.remove();im.addEventListener("error",drop);if(im.complete&&!im.naturalWidth)drop()}
+
+const SM=[
+{t:"ขาไป · Sichuan Airlines 3U3938",sub:"Airbus A321 · นั่งฝั่งซ้ายของเครื่อง 2 แถวติดกัน",rows:[32,33,34,35,36,37],pick:["34A","34B","35A","35B","35C"],notes:["แถว 34: A ริมหน้าต่าง · B กลาง","แถว 35: A ริมหน้าต่าง · B กลาง · C ริมทางเดิน","ให้น้องนั่ง 35A หรือ 34A ริมหน้าต่าง ห่างทางเดินที่รถเข็นอาหารผ่าน"]},
+{t:"ขากลับ · China Eastern MU7221",sub:"Airbus A320 · นั่งฝั่งขวาของเครื่อง 2 แถวติดกัน",rows:[34,35,36,37,38,39],pick:["36J","36K","36L","37K","37L"],notes:["แถว 36: J ริมทางเดิน · K กลาง · L ริมหน้าต่าง","แถว 37: K กลาง · L ริมหน้าต่าง (37J เป็นของคนอื่น)","ให้น้องนั่ง 36L หรือ 37L ริมหน้าต่าง ไฟลต์ดึกจะได้นอนพิงผนัง"]}];
+const LS=["A","B","C"],RS=["J","K","L"];
+const seat=(r,l,pick)=>{const id=r+l;return `<span class="st${pick.includes(id)?" on":""}" title="${id}">${pick.includes(id)?id:l}</span>`};
+document.getElementById("seats").innerHTML=SM.map(m=>`<div class="plane"><h3>${esc(m.t)}</h3><div class="sub">${esc(m.sub)}</div><div class="cabin"><div class="win"><span>หน้าต่าง</span><span>หน้าต่าง</span></div><div class="srow hd"><span></span>${LS.map(l=>`<span>${l}</span>`).join("")}<span></span>${RS.map(l=>`<span>${l}</span>`).join("")}</div>${m.rows.map(r=>`<div class="srow"><span class="rn">${r}</span>${LS.map(l=>seat(r,l,m.pick)).join("")}<span></span>${RS.map(l=>seat(r,l,m.pick)).join("")}</div>`).join("")}</div><ul>${m.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("");
 
 const B=[["ที่พัก",4275],["ค่าเดินทาง",5525],["ค่าเข้าชม",2900],["เช่าชุด Luodai",1000],["ค่ากิน",4700]];
 const mx=Math.max(...B.map(b=>b[1]));
@@ -428,17 +455,17 @@ const EX=`Day,Category,Item,CNY_Group,Pax,CNY_per_person,THB_per_person,Note
 1,ค่าเดินทาง,Didi in city,60,4,15,75,
 1,ค่ากิน,Breakfast + Sichuan lunch + Hotpot,800,4,200,1000,
 1,ที่พัก,Chengdu Hotel N1 (2 rooms),840,4,210,1050,
-2,ค่าเดินทาง,Didi 2 cars + train Xipu-Lidui Park round trip,380,4,95,475,
-3,ค่าเดินทาง,MPV charter 2 days (D3-D4) local agency,2800,4,700,3500,Incl. driver lodging - confirm
-2,ค่าเข้าชม,Dujiangyan ticket + shuttle,400,4,100,500,
-2,ค่ากิน,Lunch + Dinner + tea,720,4,180,900,
-2,ที่พัก,Chengdu Hotel N2 (2 rooms),840,4,210,1050,
-3,ค่าเข้าชม,Xiling ticket + cable car + shuttle,960,4,240,1200,Kids under 1.2m free
-3,ค่ากิน,Lunch mountain + Dinner Wawu,760,4,190,950,
-3,ที่พัก,Wawu Hotel N3 (2 rooms),900,4,225,1125,
-4,ค่าเข้าชม,Wawu ticket + 2 cable cars,960,4,240,1200,Estimate
-4,ค่าเดินทาง,Walk/Didi in city,40,4,10,50,
-4,ค่ากิน,Lunch Wawu + Chuanchuan,760,4,190,950,
+2,ค่าเดินทาง,MPV charter 2 days (D2-D3) local agency,2800,4,700,3500,Incl. driver lodging - confirm
+2,ค่าเข้าชม,Xiling ticket + cable car + shuttle,960,4,240,1200,Kids under 1.2m free
+2,ค่ากิน,Lunch mountain + Dinner Wawu,760,4,190,950,
+2,ที่พัก,Wawu Hotel N2 (2 rooms),900,4,225,1125,
+3,ที่พัก,Chengdu Hotel N3 (2 rooms),840,4,210,1050,
+3,ค่าเข้าชม,Wawu ticket + 2 cable cars,960,4,240,1200,Estimate
+3,ค่าเดินทาง,Walk/Didi in city,40,4,10,50,
+3,ค่ากิน,Lunch Wawu + Chuanchuan,760,4,190,950,
+4,ค่าเดินทาง,Didi 2 cars + train Xipu-Lidui Park round trip,380,4,95,475,
+4,ค่าเข้าชม,Dujiangyan ticket + shuttle,400,4,100,500,
+4,ค่ากิน,Lunch + Dinner + tea,720,4,180,900,
 4,ที่พัก,Chengdu Hotel N4 (2 rooms),840,4,210,1050,
 5,ค่าเดินทาง,Hotel to Luodai to TFU (MPV half day),800,4,200,1000,
 5,กิจกรรม,Costume + makeup,800,4,200,1000,
