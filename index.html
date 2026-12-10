@@ -115,21 +115,33 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 .pass .c{font-size:14px;color:var(--mut)}
 .pass .ar{color:var(--red);font-size:24px}
 .pass .r{text-align:right;padding-right:14px}
-.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:22px}
-.plane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;animation:rise .6s ease both}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px;align-items:start}
+.plane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 18px;animation:rise .6s ease both}
 .plane h3{font-size:18px;margin-bottom:2px}
-.plane .sub{font-size:14px;color:var(--mut);margin-bottom:12px}
-.cabin{margin:0 auto;max-width:330px;border:2px solid var(--line);border-radius:140px 140px 22px 22px;padding:56px 14px 14px;position:relative;background:var(--bg)}
-.cabin::before{content:"หัวเครื่อง ▲";position:absolute;top:18px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut)}
-.srow{display:grid;grid-template-columns:2.2em repeat(3,minmax(0,1fr)) 1.6em repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
-.srow.hd{font-size:13px;color:var(--mut);text-align:center;margin-bottom:8px}
-.rn{font:600 13px Prompt,sans-serif;color:var(--mut);text-align:center}
-.st{aspect-ratio:1;border-radius:8px 8px 5px 5px;background:color-mix(in srgb,var(--mut) 16%,var(--bg));border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut)}
-.st.on{background:var(--red);border-color:var(--red);color:#fff;font:700 13px Prompt,sans-serif;animation:pop .5s ease both}
-@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-.win{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;margin:0 2.4em 6px;}
+.plane .sub{font-size:14px;color:var(--mut);margin-bottom:14px}
+.fus{position:relative;margin:0 auto;width:262px;max-width:100%;border:2px solid var(--line);border-radius:131px 131px 28px 28px;padding:70px 10px 12px;background:var(--bg)}
+.fus::before{content:"หัวเครื่อง";position:absolute;top:26px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+.prow{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) 16px minmax(0,1fr);gap:4px;align-items:center;margin-bottom:3px}
+.prow.wing{box-shadow:-12px 0 0 -2px color-mix(in srgb,var(--mut) 28%,var(--bg)),12px 0 0 -2px color-mix(in srgb,var(--mut) 28%,var(--bg))}
+.prow .rn{font:600 11px Prompt,sans-serif;color:var(--mut);text-align:right;padding-right:2px}
+.side{display:flex;gap:3px}
+.side .st{flex:1;height:18px;border-radius:5px 5px 3px 3px;background:color-mix(in srgb,var(--mut) 18%,var(--bg));border:1px solid var(--line);font-size:10px;line-height:16px;text-align:center;color:transparent}
+.prow.biz .side .st{height:24px;background:color-mix(in srgb,#2b8fc4 18%,var(--bg))}
+.side .st.no{visibility:hidden}
+.side .st.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;animation:pop .6s ease both}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.side .svc{flex:1;height:18px;border-radius:4px;background:color-mix(in srgb,#e8590c 18%,var(--bg));font-size:10px;line-height:18px;text-align:center;color:var(--mut)}
+.ex{position:absolute;top:50%;transform:translateY(-50%);font:700 11px Prompt,sans-serif;color:#1f9d55}
+.ex.l{left:-28px}.ex.r{right:-28px}
+.blk{display:flex;gap:6px;margin:6px 0 8px 28px}
+.blk span{flex:1;font-size:10px;text-align:center;padding:4px 2px;border-radius:5px;background:color-mix(in srgb,#e8590c 16%,var(--bg));color:var(--mut)}
+.blk.wc span{background:color-mix(in srgb,#2b8fc4 18%,var(--bg))}
+.gap{font-size:11px;color:var(--mut);text-align:center;margin:6px 0 8px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:3px 0}
+.hdr{font-size:11px;color:var(--mut);text-align:center}
+.lg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut);margin:12px 0 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 .plane ul{margin:12px 0 0;padding-left:18px;font-size:14px}
-.plane li{margin:3px 0}
+.plane li{margin:4px 0}
 .note{font-size:14px;color:var(--mut);margin-top:12px}
 </style>
 <section class="band" id="flights"><div class="wrap">
@@ -144,7 +156,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
   <p class="note">ออกจากบ้านคืนวันอาทิตย์ 14 Feb · ถึงไทย 00:25 คืนวันศุกร์ เตรียมรถกลับบ้านไว้ · ถือขึ้นเครื่อง 8 kg + โหลด 23 kg ต่อคน · ยกเลิกเริ่ม ฿3,000 เปลี่ยนเริ่ม ฿1,500</p>
   <h3 style="margin-top:26px;font-size:clamp(20px,2.4vw,24px)">ที่นั่งบนเครื่อง</h3>
   <div class="seats" id="seats"></div>
-  <p class="note">ผังจำลองเพื่อให้เห็นตำแหน่ง ไม่ใช่ผังจริงของสายการบิน · ตัวอักษรฝั่งขวาและตำแหน่งปีกหรือทางออกฉุกเฉินอาจต่างจากเครื่องจริง · ถ้าแถวไหนเป็นทางออกฉุกเฉิน เด็กจะนั่งแถวนั้นไม่ได้ ควรเช็กในแอปตอนเลือกที่นั่ง</p>
+  <p class="note">ผังจำลองจากข้อมูล seatmap.app (Sichuan A321 แบบ 194 ที่นั่ง, China Eastern A320 แบบ 158 ที่นั่ง) · แนวปีกเป็นตำแหน่งโดยประมาณ · สายการบินอาจเปลี่ยนเครื่องเป็นรุ่นอื่นได้ ผังจริงให้ดูในแอปตอนเลือกที่นั่ง</p>
 </div></section>
 
 <style>
@@ -430,12 +442,21 @@ document.getElementById("days").innerHTML=D.map((d,i)=>`<article class="day" id=
 
 for(const im of document.querySelectorAll("img.pic")){const drop=()=>im.remove();im.addEventListener("error",drop);if(im.complete&&!im.naturalWidth)drop()}
 
-const SM=[
-{t:"ขาไป · Sichuan Airlines 3U3938",sub:"Airbus A321 · นั่งฝั่งซ้ายของเครื่อง 2 แถวติดกัน",rows:[32,33,34,35,36,37],pick:["34A","34B","35A","35B","35C"],notes:["แถว 34: A ริมหน้าต่าง · B กลาง","แถว 35: A ริมหน้าต่าง · B กลาง · C ริมทางเดิน","ให้น้องนั่ง 35A หรือ 34A ริมหน้าต่าง ห่างทางเดินที่รถเข็นอาหารผ่าน"]},
-{t:"ขากลับ · China Eastern MU7221",sub:"Airbus A320 · นั่งฝั่งขวาของเครื่อง 2 แถวติดกัน",rows:[34,35,36,37,38,39],pick:["36J","36K","36L","37K","37L"],notes:["แถว 36: J ริมทางเดิน · K กลาง · L ริมหน้าต่าง","แถว 37: K กลาง · L ริมหน้าต่าง (37J เป็นของคนอื่น)","ให้น้องนั่ง 36L หรือ 37L ริมหน้าต่าง ไฟลต์ดึกจะได้นอนพิงผนัง"]}];
-const LS=["A","B","C"],RS=["J","K","L"];
-const seat=(r,l,pick)=>{const id=r+l;return `<span class="st${pick.includes(id)?" on":""}" title="${id}">${pick.includes(id)?id:l}</span>`};
-document.getElementById("seats").innerHTML=SM.map(m=>`<div class="plane"><h3>${esc(m.t)}</h3><div class="sub">${esc(m.sub)}</div><div class="cabin"><div class="win"><span>หน้าต่าง</span><span>หน้าต่าง</span></div><div class="srow hd"><span></span>${LS.map(l=>`<span>${l}</span>`).join("")}<span></span>${RS.map(l=>`<span>${l}</span>`).join("")}</div>${m.rows.map(r=>`<div class="srow"><span class="rn">${r}</span>${LS.map(l=>seat(r,l,m.pick)).join("")}<span></span>${RS.map(l=>seat(r,l,m.pick)).join("")}</div>`).join("")}</div><ul>${m.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("");
+const PL=[
+{t:"ขาไป · Sichuan Airlines 3U3938",sub:"Airbus A321 (ผัง 194 ที่นั่ง: ธุรกิจ 8 + ประหยัด 186) · ฝั่งซ้าย A B C · ฝั่งขวา H J K",L:["A","B","C"],R:["H","J","K"],biz:{rows:[1,2],L:["A","C"],R:["H","K"]},gapTxt:"แถว 3–30 ไม่มี",eco:[31,62],wing:[41,50],exits:[36,49],
+ special:{36:{L:[null,"B","C"],R:"svc"},49:{L:[null,"B","C"],R:["H","J",null]}},pick:["34A","34B","35A","35B","35C"],
+ notes:["แถว 34: A ริมหน้าต่าง · B กลาง / แถว 35: A ริมหน้าต่าง · B กลาง · C ริมทางเดิน","อยู่ช่วงต้นของชั้นประหยัด ลงเครื่องได้เร็ว แต่อยู่หน้าโซนบริการกลางลำ (แถว 36) อาจมีคนเดินผ่านไปห้องน้ำ","ให้น้องนั่ง 34A หรือ 35A ริมหน้าต่าง ห่างทางเดิน"]},
+{t:"ขากลับ · China Eastern MU7221",sub:"Airbus A320 (ผัง 158 ที่นั่ง: ธุรกิจ 8 + ประหยัด 150) · ฝั่งซ้าย A B C · ฝั่งขวา J K L",L:["A","B","C"],R:["J","K","L"],biz:{rows:[6,7],L:["A","C"],R:["J","L"]},gapTxt:"แถว 8–30 ไม่มี",eco:[31,55],wing:[35,42],exits:[38,39],
+ special:{},pick:["36J","36K","36L","37K","37L"],
+ notes:["แถว 36: J ริมทางเดิน · K กลาง · L ริมหน้าต่าง / แถว 37: K กลาง · L ริมหน้าต่าง","⚠️ แถว 37 อยู่ติดหน้าแถวทางออกฉุกเฉิน (38–39) เบาะ 37K 37L อาจเอนได้ไม่สุด","ไฟลต์ดึก: ให้ผู้ใหญ่ที่อยากนอนนั่งแถว 36 (เอนได้ปกติ) ส่วนน้องนั่ง 37L ริมหน้าต่างกับผู้ใหญ่ 37K"]}];
+const sideHTML=(r,letters,pick)=>letters==="svc"?`<div class="side"><span class="svc">ครัว/บริการ</span></div>`:`<div class="side">${letters.map(l=>l?`<span class="st${pick.includes(r+l)?" on":""}" title="${r}${l}">${pick.includes(r+l)?l:""}</span>`:`<span class="st no"></span>`).join("")}</div>`;
+const planeHTML=m=>{let h=`<div class="blk wc"><span>ห้องน้ำ</span><span>ห้องครัว</span></div><div class="prow"><span></span><div class="hdr">${m.L.join(" ")}</div><span></span><div class="hdr">${m.R.join(" ")}</div></div>`;
+ h+=m.biz.rows.map(r=>`<div class="prow biz"><span class="rn">${r}</span>${sideHTML(r,m.biz.L,m.pick)}<span></span>${sideHTML(r,m.biz.R,m.pick)}</div>`).join("");
+ h+=`<div class="gap">${esc(m.gapTxt)}</div>`;
+ for(let r=m.eco[0];r<=m.eco[1];r++){const sp=m.special[r]||{};const L=sp.L||m.L,R=sp.R||m.R;const w=r>=m.wing[0]&&r<=m.wing[1];const ex=m.exits.includes(r);
+  h+=`<div class="prow${w?" wing":""}">${ex?`<span class="ex l">◀</span><span class="ex r">▶</span>`:""}<span class="rn">${r}</span>${sideHTML(r,L,m.pick)}<span></span>${sideHTML(r,R,m.pick)}</div>`}
+ return h+`<div class="blk wc"><span>ห้องน้ำ</span><span>ห้องครัว</span></div>`};
+document.getElementById("seats").innerHTML=PL.map(m=>`<div class="plane"><h3>${esc(m.t)}</h3><div class="sub">${esc(m.sub)}</div><div class="fus">${planeHTML(m)}</div><div class="lg"><span><i style="background:var(--red)"></i>ที่นั่งเรา</span><span><i style="background:color-mix(in srgb,#2b8fc4 18%,var(--bg))"></i>ชั้นธุรกิจ</span><span><i style="background:color-mix(in srgb,var(--mut) 28%,var(--bg))"></i>แนวปีก (ประมาณ)</span><span style="color:#1f9d55">◀ ▶ ประตู/ทางออกฉุกเฉิน</span></div><ul>${m.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("");
 
 const B=[["ที่พัก",4275],["ค่าเดินทาง",5525],["ค่าเข้าชม",2900],["เช่าชุด Luodai",1000],["ค่ากิน",4700]];
 const mx=Math.max(...B.map(b=>b[1]));
