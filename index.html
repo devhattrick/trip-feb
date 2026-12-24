@@ -34,7 +34,7 @@ body[data-plan="A"] [data-p]:not([data-p~="A"]),body[data-plan="B"] [data-p]:not
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-plan="A">
+<body data-plan="C">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plane" viewBox="0 0 48 48"><path fill="currentColor" d="M5 27l13-3 10-15h4l-4 15 9-2 4-5h3l-2 7 2 7h-3l-4-5-9-2 4 15h-4L18 24 5 21z"/></symbol>
   <symbol id="i-train" viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="32" rx="8" fill="currentColor"/><rect x="15" y="10" width="18" height="10" rx="2" fill="var(--bg)"/><circle cx="17" cy="28" r="2.6" fill="var(--bg)"/><circle cx="31" cy="28" r="2.6" fill="var(--bg)"/><path d="M15 36l-5 8M33 36l5 8M12 42h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -82,12 +82,10 @@ body[data-plan="A"] [data-p]:not([data-p~="A"]),body[data-plan="B"] [data-p]:not
 </style>
 <header class="hero">
   <div class="htxt">
-    <h1><span data-p="A B">เฉินตู + หิมะ 2 ภูเขา</span><span data-p="C">เฉินตู + หิมะ Bipenggou 2 วัน</span></h1>
+    <h1><span>เฉินตู + หิมะ Bipenggou 2 วัน</span></h1>
     <p>6 วัน 5 คืน · 15–20 Feb 2027 · ผู้ใหญ่ 4 + เด็ก 2 ขวบ 1</p>
-    <div class="chips" data-p="C"><span class="chip">Plan C</span><span class="chip">❄ Bipenggou 2 วัน</span><span class="chip">งบ ≈ 18,100 ฿/คน</span><span class="chip">ค้างปากทาง 2 คืน ไม่ต้องย้าย</span><span class="chip">ไม่รีบ แต่งตัว 1 ชม./วัน</span></div>
-    <div class="chips" data-p="B"><span class="chip">Plan B</span><span class="chip">❄ Xiling + Bipenggou</span><span class="chip">งบ ≈ 19,150 ฿/คน</span><span class="chip">ค้าง Bipenggou 1 คืน + Xiling 1 คืน</span><span class="chip">ไม่รีบ แต่งตัว 1 ชม./วัน</span></div>
-    <div class="chips" data-p="A"><span class="chip">Plan A</span><span class="chip">❄ Xiling + Wawu</span><span class="chip">งบ ≈ 18,000 ฿/คน</span><span class="chip">โรงแรมเฉินตูเป็นฐาน ย้ายแค่คืนเดียว</span><span class="chip">ไม่รีบ แต่งตัว 1 ชม./วัน</span></div>
-  </div>
+    <div class="chips"><span class="chip">❄ Bipenggou 2 วัน</span><span class="chip">งบ ≈ 18,050 ฿/คน</span><span class="chip">ค้าง Bipenggou 1 คืน</span><span class="chip">ไม่รีบ แต่งตัว 1 ชม./วัน</span></div>
+          </div>
   <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8c9"/><stop offset="1" stop-color="#c9dbe7"/></linearGradient>
@@ -107,27 +105,14 @@ body[data-plan="A"] [data-p]:not([data-p~="A"]),body[data-plan="B"] [data-p]:not
 </header>
 <nav class="route" aria-label="เส้นทาง">
   <svg preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="3" x2="100%" y2="3"/></svg>
-  <a class="stop" data-p="A" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>วัด + ซอยกว้างแคบ</small></a>
-  <a data-p="A" class="stop snow" href="#d2"><span class="dot">2</span><b>Xiling ❄</b><small>→ ค้าง Wawu</small></a>
-  <a data-p="A" class="stop snow" href="#d3"><span class="dot">3</span><b>Wawu ❄</b><small>→ เฉินตู</small></a>
-  <a data-p="A" class="stop" href="#d4"><span class="dot">4</span><b>ตูเจียงเยี่ยน</b><small>วันสำรองอากาศ</small></a>
-  <a data-p="A" class="stop" href="#d5"><span class="dot">5</span><b>IFS + Luodai</b><small>แต่งชุดโบราณ</small></a>
-  <a data-p="A" class="stop" href="#d6"><span class="dot">6</span><b>บินกลับ</b><small>MU5035 15:05</small></a>
-  <a data-p="C" class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>Daci + IFS + Anshun</small></a>
-  <a data-p="C" class="stop" href="#d2"><span class="dot">2</span><b>ตูเจียงเยี่ยน</b><small>→ ค้าง Bipenggou</small></a>
-  <a data-p="C" class="stop snow" href="#d3"><span class="dot">3</span><b>Bipenggou ❄</b><small>วันถ่ายรูป</small></a>
-  <a data-p="C" class="stop snow" href="#d4"><span class="dot">4</span><b>Bipenggou ❄</b><small>วันกิจกรรม → เฉินตู</small></a>
-  <a data-p="C" class="stop" href="#d5"><span class="dot">5</span><b>ซอยกว้างแคบ + Luodai</b><small>แต่งชุดโบราณ</small></a>
-  <a data-p="C" class="stop" href="#d6"><span class="dot">6</span><b>บินกลับ</b><small>MU5035 15:05</small></a>
-  <a data-p="B" class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>IFS + ซอยกว้างแคบ + Anshun</small></a>
-  <a data-p="B" class="stop snow" href="#d2"><span class="dot">2</span><b>Bipenggou ❄</b><small>Snowmobile + Tubing</small></a>
-  <a data-p="B" class="stop snow" href="#d3"><span class="dot">3</span><b>Xiling ❄</b><small>ค้างตีนเขา Xiling</small></a>
-  <a data-p="B" class="stop" href="#d4"><span class="dot">4</span><b>ตูเจียงเยี่ยน</b><small>+ ไฟสะพาน Nanqiao</small></a>
-  <a data-p="B" class="stop" href="#d5"><span class="dot">5</span><b>IFS + Luodai</b><small>แต่งชุดโบราณ</small></a>
-  <a data-p="B" class="stop" href="#d6"><span class="dot">6</span><b>บินกลับ</b><small>MU5035 15:05</small></a>
-</nav>
-<div class="pswitch" role="group" aria-label="เลือกแผน"><button class="pbtn" data-set="A" aria-pressed="true">A · Xiling + Wawu</button><button class="pbtn" data-set="B" aria-pressed="false">B · Xiling + Bipenggou</button><button class="pbtn" data-set="C" aria-pressed="false">C · Bipenggou 2 วัน</button></div>
-<p class="pnote">มี 3 แผน กดสลับได้ ทั้งหน้าเว็บจะเปลี่ยนตาม (แผนรายวัน งบ ที่พัก และตาราง Copy)</p>
+              <a class="stop" href="#d1"><span class="dot">1</span><b>เฉินตู</b><small>Daci + IFS + Anshun</small></a>
+  <a class="stop snow" href="#d2"><span class="dot">2</span><b>Bipenggou ❄</b><small>วันกิจกรรม</small></a>
+  <a class="stop snow" href="#d3"><span class="dot">3</span><b>Bipenggou ❄</b><small>ถ่ายรูป → Nanqiao</small></a>
+  <a class="stop" href="#d4"><span class="dot">4</span><b>เฉินตู</b><small>เหวินซู + ซอยกว้างแคบ</small></a>
+  <a class="stop" href="#d5"><span class="dot">5</span><b>Luodai</b><small>แต่งชุดโบราณ</small></a>
+  <a class="stop" href="#d6"><span class="dot">6</span><b>บินกลับ</b><small>MU5035 15:05</small></a>
+            </nav>
+
 
 <style>
 .flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
@@ -229,11 +214,9 @@ body[data-plan="A"] [data-p]:not([data-p~="A"]),body[data-plan="B"] [data-p]:not
 </style>
 <section class="band" id="plan" style="background:var(--card)"><div class="wrap">
   <h2>แผนรายวัน</h2>
-  <div class="pswitch" role="group" aria-label="เลือกแผน" style="margin:6px 0 14px"><button class="pbtn" data-set="A" aria-pressed="true">Plan A</button><button class="pbtn" data-set="B" aria-pressed="false">Plan B</button><button class="pbtn" data-set="C" aria-pressed="false">Plan C</button></div>
-  <p class="lead" data-p="C"><b>Plan C:</b> หิมะที่เดียวแต่เต็ม 2 วัน แยก<b>วันถ่ายรูป</b> (D3) กับ<b>วันกิจกรรม</b> (D4) · ถ้าวันที่ 17 อากาศไม่ดี สลับ 2 วันนี้กันได้ · ไม่มี Xiling · Bipenggou ปิดรับคนเข้า 15:00 · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
-  <p class="lead" data-p="B"><b>Plan B:</b> Day 2 ออก 07:30 ต้องเข้าอุทยาน Bipenggou ก่อน 15:00 · Day 3 ข้ามไป Xiling (~5 ชม.) ค้างตีนเขา · Day 4 ตื่นสาย Dujiangyan + ไฟสะพาน Nanqiao · Day 5 สบาย ๆ IFS + Luodai · Day 6 บินกลับ 15:05 · แผนนี้ไม่มีวันสำรองอากาศ · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
-  <p class="lead" data-p="A"><b>Plan A:</b> ทุกวันเริ่มประมาณ 09:00–10:00 มีเวลาแต่งตัว 1 ชม. ยกเว้น Day 1 ที่เครื่องลงตี 5 · Day 2 ออก 08:30 เพราะขับไกล · Day 5 Luodai แล้วกลับมานอนเฉินตู · Day 6 บินกลับ 15:05 · กด <b>ดูรูปจริง</b> เพื่อเปิดรูปสถานที่นั้น</p>
-  <div class="days" id="days"></div>
+  
+  <p class="lead">Bipenggou 2 วันแบบค้างคืนเดียว: D2 บ่ายเล่น<b>กิจกรรม</b>ที่ Moon Bay → D3 เช้า<b>ถ่ายรูป</b>ทะเลสาบน้ำแข็ง แล้วกลับผ่าน Dujiangyan + ไฟสะพาน Nanqiao · Bipenggou ปิดรับคนเข้า 15:00 · ที่พักจองแล้วทุกคืน</p>
+      <div class="days" id="days"></div>
 </div></section>
 
 <style>
@@ -261,42 +244,21 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <p class="lead">ไม่รวมตั๋วเครื่องบินและเด็ก · คิดที่ 1 CNY ≈ 5 THB · ค่าที่พัก ค่ารถ และค่ากินเป็นราคาประมาณการ · ค่ารถปรับตามราคาเหมาจริงของร้านท้องถิ่น</p>
   <div class="bud">
     <div>
-      <div class="big" data-p="A">≈ 18,000 ฿ <small>/ คน</small></div><div class="big" data-p="C">≈ 18,100 ฿ <small>/ คน</small></div><div class="big" data-p="B">≈ 19,150 ฿ <small>/ คน</small></div>
-      <div class="note" data-p="C">ทริปยาวขึ้น 1 คืน แต่งบไม่เพิ่ม (โรงแรมเฉินตูถูกลง · Didi ไปสนามบิน · วันบินกลับไม่คิดค่ากิน) · เกินเพดาน 17,000 ฿ ราว 1,100 ฿ · รวมตั๋วเครื่องบินแล้วประมาณ 31,260 ฿/คน</div>
-      <div class="note" data-p="B">ทริปยาวขึ้น 1 คืน แต่งบไม่เพิ่ม (โรงแรมเฉินตูถูกลง · Didi ไปสนามบิน · วันบินกลับไม่คิดค่ากิน) · เกินเพดาน 17,000 ฿ ราว 2,150 ฿ · รวมตั๋วเครื่องบินแล้วประมาณ 32,330 ฿/คน</div>
-      <div class="note" data-p="A">ทริปยาวขึ้น 1 คืน แต่งบไม่เพิ่ม (โรงแรมเฉินตูถูกลง · Didi ไปสนามบิน · วันบินกลับไม่คิดค่ากิน) · เกินเพดาน 17,000 ฿ ราว 1,000 ฿ · รวมตั๋วเครื่องบินแล้วประมาณ 31,210 ฿/คน</div>
-      <div class="rows" id="rows"></div>
+      <div class="big">≈ 18,050 ฿ <small>/ คน</small></div>      <div class="note">ที่พักใช้ราคาที่จ่ายจริงทั้ง 3 ที่ (รวม ฿18,922.15 ÷ 4 ผู้ใหญ่) · เหมารถ 2 วัน · วันบินกลับไม่คิดค่ากิน · เกินเพดาน 17,000 ฿ ราว 1,050 ฿ · รวมตั๋วเครื่องบินแล้วประมาณ 31,240 ฿/คน</div>
+                  <div class="rows" id="rows"></div>
     </div>
     <div>
-      <div class="box" data-p="C"><h3>ดึงงบกลับ (Plan C)</h3>
+      <div class="box"><h3>ดึงงบกลับให้ถูกลง</h3>
         <table><tbody>
           <tr><td>จองร้านเหมารถท้องถิ่น ต่อราคา 3 วันเหลือ ~¥2,800</td><td class="n">−625</td></tr>
           <tr><td>เช่าชุด Luodai ไม่เอาแต่งหน้าทำผม</td><td class="n">−500</td></tr>
           <tr><td>มื้อกลางวันกินบะหมี่หรือเกี๊ยวท้องถิ่น</td><td class="n">−500</td></tr>
           <tr><td>เล่นแค่ Snow Tubing ไม่เล่น Snowmobile</td><td class="n">−750</td></tr>
-          <tr><td><b>เหลือประมาณ</b></td><td class="n"><b>15,700</b></td></tr>
+          <tr><td><b>เหลือประมาณ</b></td><td class="n"><b>15,650</b></td></tr>
         </tbody></table></div>
-      <div class="box" data-p="B"><h3>ดึงงบกลับ (Plan B)</h3>
-        <table><tbody>
-          <tr><td>จองร้านเหมารถท้องถิ่น ต่อราคา 3 วันเหลือ ~¥3,300</td><td class="n">−500</td></tr>
-          <tr><td>เช่าชุด Luodai ไม่เอาแต่งหน้าทำผม</td><td class="n">−500</td></tr>
-          <tr><td>มื้อกลางวันกินบะหมี่หรือเกี๊ยวท้องถิ่น</td><td class="n">−500</td></tr>
-          <tr><td>เล่นแค่ Snow Tubing ไม่เล่น Snowmobile</td><td class="n">−750</td></tr>
-          <tr><td><b>เหลือประมาณ</b></td><td class="n"><b>16,900</b></td></tr>
-        </tbody></table></div>
-      <div class="box" data-p="A"><h3>ดึงงบกลับให้ต่ำกว่า 17,000 ฿</h3>
-        <table><tbody>
-          <tr><td>จองร้านเหมารถท้องถิ่น ต่อราคา 2 วันเหลือ ~¥2,400</td><td class="n">−500</td></tr>
-          <tr><td>เช่าชุด Luodai ไม่เอาแต่งหน้าทำผม</td><td class="n">−500</td></tr>
-          <tr><td>มื้อกลางวันกินบะหมี่หรือเกี๊ยวท้องถิ่น</td><td class="n">−500</td></tr>
-          <tr><td><b>เหลือประมาณ</b></td><td class="n"><b>16,525</b></td></tr>
-        </tbody></table></div>
-      <div class="box"><h3>Option สกี (จ่ายเฉพาะคนเล่น)</h3>
+                  <div class="box"><h3>Option สกี (จ่ายเฉพาะคนเล่น)</h3>
         <div class="scroll"><table><thead><tr><th>ที่</th><th>รายการ</th><th class="n">THB</th></tr></thead><tbody>
-          <tr><td>Xiling</td><td>2 ชม. + ชุดสกี + ครู 1 ชม.</td><td class="n">2,300–3,750</td></tr>
-          <tr data-p="A"><td>Wawu</td><td>1 ชม. รวมอุปกรณ์ (80 CNY)</td><td class="n">400</td></tr>
-          <tr data-p="B C"><td>Bipenggou</td><td>Snowmobile ~10 นาที + Snow Tubing (รวมในงบแล้ว ประมาณการ)</td><td class="n">~1,000</td></tr>
-          <tr><td>Xiling</td><td>กระเช้า Riyueping (หิมะธรรมชาติ)</td><td class="n">490</td></tr>
+                    <tr><td>Bipenggou</td><td>Snowmobile ¥100 + Snow Tubing ~¥60 (รวมในงบแล้ว · Tubing ประมาณการ)</td><td class="n">~800</td></tr>
           <tr><td>ทั้งคู่</td><td>ห่วงยาง / เลื่อนหิมะ</td><td class="n">50–100</td></tr>
         </tbody></table></div></div>
     </div>
@@ -311,31 +273,14 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <section class="band" id="stay" style="background:var(--ice)"><div class="wrap">
   <h2>ที่พักและรถ</h2>
-  <p class="lead" data-p="C">จอง 2 ห้อง · โรงแรมเฉินตูเป้า ~¥350 (≈1,750 ฿)/ห้อง/คืน เพื่อคุมงบ · คืนที่ 5 นอนโรงแรมเดิม · ค้างปากทาง Bipenggou 2 คืนโรงแรมเดียว (ฝากกระเป๋าใหญ่ไว้ที่โรงแรมเฉินตู) · D2–D4 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ 3 วัน คนขับพักด้วย 2 คืน ไม่ต้องใช้ Child Seat</p>
-  <p class="lead" data-p="B">จอง 2 ห้อง · โรงแรมเฉินตูเป้า ~¥350 (≈1,750 ฿)/ห้อง/คืน เพื่อคุมงบ · คืนที่ 5 นอนโรงแรมเดิม · ใช้โรงแรมเฉินตูเป็นฐาน ออกไปค้าง Bipenggou 1 คืน + Xiling 1 คืน (ฝากกระเป๋าใหญ่ไว้ที่โรงแรมเฉินตู 2 คืน) · D2–D4 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ 3 วัน ไม่ต้องใช้ Child Seat</p>
-  <p class="lead" data-p="A">จอง 2 ห้อง · โรงแรมเฉินตูเป้า ~¥350 (≈1,750 ฿)/ห้อง/คืน เพื่อคุมงบ · คืนที่ 5 นอนโรงแรมเดิม · ใช้โรงแรมเฉินตูเป็นฐาน ย้ายออกแค่คืนไป Wawu (ฝากกระเป๋าใหญ่ไว้ที่โรงแรม) · D2–D3 เหมารถ MPV 7 ที่นั่งพร้อมคนขับ · D4 Didi + รถไฟ ไม่ต้องใช้ Child Seat</p>
-  <div class="stays" data-p="C">
-    <div class="box"><h3>N1 · Echeng Hotel</h3><div class="p">~1,750 ฿</div>Chunxi Road · Taikoo Li (20 Shuwa North 3rd St) · เดินไป IFS ~10 นาที, Taikoo Li / วัด Daci ~12 นาที, สถานี Chunxi Road ~5 นาที · มีที่ฝากกระเป๋า · <a href="https://maps.app.goo.gl/uJoGPb3ZyxUqhJZP7" target="_blank" rel="noopener">แผนที่</a></div>
-    <div class="box"><h3>N2 · ตีนเขา Bipenggou</h3><div class="p">~1,500 ฿</div>ปากทาง (沟口) · แบกแค่กระเป๋าใบเล็ก · ต่อราคาหน้าร้านได้</div>
-    <div class="box"><h3>N3 · ตีนเขา Bipenggou</h3><div class="p">~1,500 ฿</div>โรงแรมเดิม ไม่ต้องย้าย · เลือกที่มีน้ำพุร้อน</div>
-    <div class="box"><h3>N4 · เฉินตู</h3><div class="p">~1,750 ฿</div>กลับโรงแรมเดิม รับกระเป๋าใหญ่คืน · อยู่ต่อถึงคืนที่ 5</div>
-    <div class="box"><h3>N5 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>
+  <p class="lead">จองแล้วครบทุกคืน · รวมค่าที่พักทั้งทริป <b>฿18,922.15</b> (≈4,730 ฿ ต่อผู้ใหญ่) · ราคาต่อห้องต่อคืนคิดจาก 2 ห้อง</p>
+      <div class="stays">
+    <div class="box"><h3>N1 · Echeng Hotel</h3><div class="p">฿3,084.80</div>15–16 ก.พ. · 1 คืน (~1,542 ฿/ห้อง) · Chunxi Road · Taikoo Li (20 Shuwa North 3rd St) · เดินไป IFS ~10 นาที · มีที่ฝากกระเป๋า · <a href="https://maps.app.goo.gl/uJoGPb3ZyxUqhJZP7" target="_blank" rel="noopener">แผนที่</a></div>
+    <div class="box"><h3>N2 · Chasing Mountains · Starry Wild</h3><div class="p">฿6,748.05</div>16–17 ก.พ. · 1 คืน (~3,374 ฿/ห้อง) · Senbo Wild Fun Resort (Litiaolou) · No. 8, Village Group 1, Suoluogou Village, Putou Town, Li County · เช็กอินหลัง 13:00 · เช็กเอาต์ก่อน 14:00 · ฝากกระเป๋า/จอดรถฟรี · มีสนามเด็กเล่น · ยกเลิกฟรีก่อน 14 ก.พ. 18:00</div>
+    <div class="box"><h3>N3–N5 · INVIS High-Rise Design Suites</h3><div class="p">฿9,089.30</div>17–20 ก.พ. · 3 คืน (~1,515 ฿/ห้อง/คืน) · Chunxi Road · คืนแรกเช็กอินดึก ~21:00 แจ้งโรงแรมไว้ · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>
+    <div class="box"><h3>รวมค่าที่พัก</h3><div class="p">฿18,922.15</div>5 คืน · 2 ห้อง · ต่อผู้ใหญ่ ≈ 4,730 ฿ · น้องไม่คิด</div>คืน 19 ก.พ. · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>โรงแรมเดิม · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>
   </div>
-  <div class="stays" data-p="B">
-    <div class="box"><h3>N1 · Echeng Hotel</h3><div class="p">~1,750 ฿</div>Chunxi Road · Taikoo Li (20 Shuwa North 3rd St) · เดินไป IFS ~10 นาที, Taikoo Li / วัด Daci ~12 นาที, สถานี Chunxi Road ~5 นาที · มีที่ฝากกระเป๋า · <a href="https://maps.app.goo.gl/uJoGPb3ZyxUqhJZP7" target="_blank" rel="noopener">แผนที่</a></div>
-    <div class="box"><h3>N2 · ตีนเขา Bipenggou</h3><div class="p">~1,500 ฿</div>ปากทาง (沟口) · แบกแค่กระเป๋าใบเล็ก · เลือกที่มีน้ำพุร้อน</div>
-    <div class="box"><h3>N3 · ตีนเขา Xiling</h3><div class="p">~1,100 ฿</div>Daxuan Ruyouyuan Homestay · 2 ห้องรวม ~฿2,193 · อาหารเช้า · <b>จอง 17–18 ก.พ.</b> · <a href="https://www.trip.com/w/Oo6T7zrEZX2" target="_blank" rel="noopener">ดูที่พัก</a></div>
-    <div class="box"><h3>N4 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม รับกระเป๋าใหญ่คืน · อยู่ต่อถึงคืนที่ 5</div>
-    <div class="box"><h3>N5 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>
-  </div>
-  <div class="stays" data-p="A">
-    <div class="box"><h3>N1 · Echeng Hotel</h3><div class="p">~1,750 ฿</div>Chunxi Road · Taikoo Li (20 Shuwa North 3rd St) · เดินไป IFS ~10 นาที, Taikoo Li / วัด Daci ~12 นาที, สถานี Chunxi Road ~5 นาที · มีที่ฝากกระเป๋า · <a href="https://maps.app.goo.gl/uJoGPb3ZyxUqhJZP7" target="_blank" rel="noopener">แผนที่</a></div>
-    <div class="box"><h3>N2 · ตีนเขา Wawu</h3><div class="p">~2,250 ฿</div>แถว Yanu Lake · แบกแค่กระเป๋าใบเล็ก</div>
-    <div class="box"><h3>N3 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม รับกระเป๋าใหญ่คืน</div>
-    <div class="box"><h3>N4 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม · เดินไป IFS ได้ · อยู่ต่อถึงคืนที่ 5</div>
-    <div class="box"><h3>N5 · เฉินตู</h3><div class="p">~1,750 ฿</div>โรงแรมเดิม · วันศุกร์ไป Luodai ไม่ต้องขนกระเป๋า · เสาร์เช็กเอาต์ 10:30</div>
-  </div>
-  <p class="note">ราคาต่อห้องต่อคืน · Option: จองห้อง 1 ห้องตั้งแต่คืน 14 Feb ไว้อาบน้ำและงีบทันทีที่ถึง +525 ฿/คน</p>
+      <p class="note">ราคาต่อห้องต่อคืน · Option: จองห้อง 1 ห้องตั้งแต่คืน 14 Feb ไว้อาบน้ำและงีบทันทีที่ถึง +525 ฿/คน</p>
 </div></section>
 
 <style>
@@ -355,12 +300,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <li><b>ปอดสามีภรรยา 夫妻肺片</b> <span>— เนื้อวัวและเครื่องในราดน้ำมันพริก</span></li>
       <li><b>เกี๊ยวน้ำมันพริก 红油抄手 · บะหมี่ตันตัน 担担面</b> <span>— มื้อเช้า/กลางวัน</span></li>
       <li><b>ปลาน้ำเย็นพริกหม่าล่า 冷水鱼</b> <span>— Dujiangyan</span></li>
-      <li><b>ปลา Yayu 雅鱼 · หม้อไฟเห็ดป่า</b> <span>— Wawu</span></li>
       <li><b>เส้นวุ้นถั่ว Shang Xin 伤心凉粉</b> <span>— Luodai เผ็ดจนน้ำตาไหล</span></li>
       <li><b>สำหรับน้อง</b> <span>— เต้าหู้ยัดไส้ Hakka 酿豆腐, ขนมซานต้าเปา 三大炮, เกี๊ยวน้ำใส 清汤抄手</span></li>
     </ul></div>
   <div><h2>จุดถ่ายรูป</h2><p class="lead">ช่วงนี้หลังตรุษจีน โคมไฟน่าจะยังแขวนอยู่</p>
-    <ul class="list" data-p="C">
+    <ul class="list">
       <li><b>วัด Daci · Taikoo Li · แพนด้าปีนตึก IFS</b> <span>— D1 เช้า</span></li>
       <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 19:30</span></li>
       <li><b>สะพานแขวน Anlan</b> <span>— D2 Dujiangyan</span></li>
@@ -369,25 +313,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <li><b>วัดเหวินซู · ซอยกว้างแคบ</b> <span>— D5 สาย</span></li>
       <li><b>บ้านดิน Hakka · Guangdong Guild Hall</b> <span>— D5 บ่าย แต่งชุดฮั่นฝู แสงเย็น</span></li>
     </ul>
-    <ul class="list" data-p="B">
-      <li><b>วัด Daci · Taikoo Li · แพนด้าปีนตึก IFS</b> <span>— D1 เช้า</span></li>
-      <li><b>ซอยกว้างแคบ ช่วงพลบค่ำ</b> <span>— D1 17:30</span></li>
-      <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 20:15</span></li>
-      <li><b>ทะเลสาบน้ำแข็ง + ทะเลสาบผานหยาง</b> <span>— D2 Bipenggou บ่าย</span></li>
-      <li><b>จุดชมวิว Riyueping 3,250 ม.</b> <span>— D3 Xiling</span></li>
-      <li><b>สะพานแขวน Anlan · ไฟสะพาน Nanqiao</b> <span>— D4 Dujiangyan</span></li>
-      <li><b>บ้านดิน Hakka · Guangdong Guild Hall</b> <span>— D5 บ่าย แต่งชุดฮั่นฝู แสงเย็น</span></li>
-    </ul>
-    <ul class="list" data-p="A">
-      <li><b>กำแพงแดงวัดเหวินซู + โคมไฟ</b> <span>— D1 17:30</span></li>
-      <li><b>ซอยกว้างแคบ ช่วงพลบค่ำ</b> <span>— D1 18:15</span></li>
-      <li><b>สะพาน Anshun กลางคืน</b> <span>— D1 20:30</span></li>
-      <li><b>สะพานแขวน Anlan · สะพาน Nanqiao</b> <span>— D4</span></li>
-      <li><b>ลานหิมะ Yingxue Square</b> <span>— D2 Xiling</span></li>
-      <li><b>ป่าสนเกาะน้ำแข็ง · น้ำตกน้ำแข็ง</b> <span>— D3 Wawu</span></li>
-      <li><b>แพนด้าปีนตึก IFS · Taikoo Li</b> <span>— D5 สาย</span></li>
-      <li><b>บ้านดิน Hakka · Guangdong Guild Hall</b> <span>— D5 บ่าย แต่งชุดฮั่นฝู แสงเย็น</span></li>
-    </ul></div>
+        </div>
 </div></section>
 
 <style>
@@ -404,11 +330,9 @@ footer{padding:22px max(5vw,16px);color:var(--mut);font-size:13px;border-top:1px
 <section class="band" id="tips" style="background:var(--card)"><div class="wrap">
   <h2>ข้อควรระวัง</h2>
   <div class="tips">
-    <div class="box" data-p="B C"><h3>Bipenggou</h3>ปิดรับคนเข้า 15:00 · ตั๋ว ¥190 รวมรถบัสและรถไฟฟ้า · ทะเลสาบผานหยางสูง ~3,676 ม. อย่าอยู่บนที่สูงนานกับน้อง มีจุดให้ออกซิเจนที่ซ่างไห่จื่อ · พักปากทาง ไม่พักในอุทยาน · ทางคดเคี้ยว เตรียมยาแก้เมารถ<span data-p="C"> · Plan C เข้าอุทยาน 2 วัน ถามที่ช่องขายตั๋วว่ามีตั๋ว 2 วันไหม ถ้าไม่มีต้องซื้อใหม่วันที่ 2</span></div>
-    <div class="box" data-p="A"><h3>Wawu</h3>วันพุธ 17 Feb กระเช้าซ่อมบำรุง ห้ามเข้าหลัง 13:00 หยุดวิ่ง 16:00 (วันปกติปิดรับ 14:00) · ราคากระเช้าเป็นประมาณการ ควรเช็กใน Trip.com/Klook</div>
-    <div class="box"><h3>Xiling</h3>ถ้าไม่มีหิมะตกใหม่ ลานสกีอาจผสมหิมะเทียม อยากได้หิมะธรรมชาติให้ขึ้น Riyueping · เด็กสูงไม่เกิน 1.2 ม. ไม่เสียค่าตั๋วและกระเช้า</div>
+    <div class="box"><h3>Bipenggou</h3>ปิดรับคนเข้า 15:00 · ตั๋วผู้ใหญ่ ~¥130–140 รวมรถบัสในอุทยาน · รถกอล์ฟไฟฟ้าต่อไปจนสุดทาง +~¥60 · Snowmobile ¥100 · ทะเลสาบผานหยางสูง ~3,676 ม. อย่าอยู่บนที่สูงนานกับน้อง มีจุดให้ออกซิเจนที่ซ่างไห่จื่อ · พักปากทาง ไม่พักในอุทยาน · ทางคดเคี้ยว เตรียมยาแก้เมารถ<span> · เข้าอุทยาน 2 วัน ถามที่ช่องขายตั๋วว่ามีตั๋ว 2 วันไหม ถ้าไม่มีต้องซื้อใหม่วันที่ 2</span></div>
     <div class="box"><h3>2 วันสุดท้าย</h3>ศุกร์ 19 Feb: จองคิวร้านเช่าชุดที่ Luodai รอบบ่ายผ่าน Dianping/Meituan แล้วกลับมานอนเฉินตู · เสาร์ 20 Feb: เช็กเอาต์ 10:30 ออกไปสนามบิน TFU ไม่เกิน 11:45 (~1 ชม.) · MU5035 ถึงสุวรรณภูมิ 17:15</div>
-    <div class="box"><h3>ทั่วไป</h3>ผูกบัตรไทยกับ Alipay/WeChat Pay · <span data-p="A">D4 จองตั๋วรถไฟ Xipu ⇄ Lidui Park บน Trip.com ·</span> บนเขาติดลบ เตรียมถุงมือ หมวก และรองเท้ากันลื่นให้น้อง</div>
+    <div class="box"><h3>ทั่วไป</h3>ผูกบัตรไทยกับ Alipay/WeChat Pay · บนเขาติดลบ เตรียมถุงมือ หมวก และรองเท้ากันลื่นให้น้อง</div>
   </div>
   <h2 style="margin-top:32px">ลง Google Sheet</h2>
   <p class="lead">กด Copy → วางที่ช่อง A1 → Data → Split text to columns (คั่นด้วย Comma)</p>
@@ -584,15 +508,15 @@ const DB=[
 ["19:45","เช็กอิน โหลดกระเป๋า","TFU T1","plane",""],
 ["22:05","บินกลับ BKK (MU7221)","ถึง 00:25 วันที่ 20","plane",""]]}];
 const DC=[DB[0],
-{id:"d2",b:"d2",t:"Day 2 · Dujiangyan → ตีนเขา Bipenggou",dt:"Tue 16 Feb",st:"ค้าง: ตีนเขา Bipenggou",s:[
+{id:"d2",b:"d2",t:"Day 2 · Dujiangyan → ตีนเขา Bipenggou",dt:"Tue 16 Feb",st:"ค้าง: Chasing Mountains · Starry Wild",s:[
 ["08:30","แต่งตัว เช็กเอาต์ ฝากกระเป๋าใหญ่ไว้ที่โรงแรม","แบกไปแค่กระเป๋าใบเล็กสำหรับ 2 คืน","dress",""],
 ["09:30","ออกจากเฉินตูไป Dujiangyan","~1–1.5 ชม. · เหมารถวันที่ 1","car",""],
 ["11:00","Dujiangyan: ปากปลา Yuzui, สะพานแขวน Anlan","ตั๋ว 80 CNY · เที่ยวราว 2 ชม.","river","Dujiangyan Irrigation System Anlan Bridge"],
 ["13:00","มื้อกลางวันแถว Guanxian","ปลาน้ำเย็นหม่าล่า","food","都江堰 冷水鱼"],
 ["14:00","ขับต่อไป Bipenggou","~2.5–3 ชม. ทางเขาคดเคี้ยว","car",""],
-["17:00","เช็กอินโรงแรมแถวปากทาง (沟口) พัก 2 คืน","ไม่พักในอุทยาน เพราะในอุทยานสูงราว 3,000 ม.","bed",""],
+["17:00","เช็กอิน Chasing Mountains · Starry Wild | Senbo Wild Fun Resort (Litiaolou) พัก 2 คืน","ห่างอุทยาน ~9 กม. (~15–20 นาที) · มีอาหารเช้า","bed","追山星野 森泊 毕棚沟"],
 ["18:30","มื้อเย็นหม้อไฟทิเบต","บางโรงแรมมีน้ำพุร้อน","hotpot","毕棚沟 藏式火锅"]],pb:"ทางขึ้นเขาคดเคี้ยว ถ้าน้องเมารถง่าย ให้กินมื้อกลางวันน้อย ๆ และเตรียมยาแก้เมารถไว้ก่อนออกจาก Dujiangyan"},
-{id:"d3",b:"bp",t:"Day 3 · ❄ Bipenggou วันถ่ายรูป",dt:"Wed 17 Feb",st:"ค้าง: ตีนเขา Bipenggou (โรงแรมเดิม)",s:[
+{id:"d3",b:"bp",t:"Day 3 · ❄ Bipenggou วันถ่ายรูป",dt:"Wed 17 Feb",st:"ค้าง: Chasing Mountains · Starry Wild (ที่เดิม)",s:[
 ["07:30","แต่งตัวจัดเต็มสำหรับถ่ายรูป กินมื้อเช้า","1 ชม.","dress",""],
 ["08:30","เข้าอุทยาน นั่งรถบัสไปซ่างไห่จื่อ","อุทยานเปิด 08:00 · ปิดรับคนเข้า 15:00","car","毕棚沟 观光车"],
 ["09:00","ทะเลสาบหลงหวาง ทะเลสาบน้ำแข็ง + น้ำตกไป๋หลง","~2,950 ม.","lake","毕棚沟 龙王海 冬天"],
@@ -601,7 +525,7 @@ const DC=[DB[0],
 ["12:30","รถไฟฟ้าไปเยี่ยนจื่อเหยียน ผ่านเนินหินแดง","จุดสูงสุด ~3,600 ม. · ถ้าน้องเหนื่อยให้รอที่ซ่างไห่จื่อ","frost","毕棚沟 燕子岩窝 冬天"],
 ["14:30","ลงเขา กลับโรงแรม","","car",""],
 ["15:30","พักผ่อน แช่น้ำพุร้อนในโรงแรม (ถ้ามี)","","bed",""],
-["18:30","มื้อเย็นแถวปากทาง","","food",""]],pb:"ถ้าวันนี้หิมะตกหนักหรือหมอกลงจัด สลับเอาวันกิจกรรม (Day 4) มาเล่นวันนี้ แล้วถ่ายรูปพรุ่งนี้แทน"},
+["18:30","มื้อเย็นที่รีสอร์ตหรือร้านแถว Litiaolou","","food",""]],pb:"ถ้าวันนี้หิมะตกหนักหรือหมอกลงจัด สลับเอาวันกิจกรรม (Day 4) มาเล่นวันนี้ แล้วถ่ายรูปพรุ่งนี้แทน"},
 {id:"d4",b:"d3",t:"Day 4 · ❄ Bipenggou วันกิจกรรม → เฉินตู",dt:"Thu 18 Feb",st:"ค้าง: เฉินตู (โรงแรมเดิม)",s:[
 ["07:30","แต่งตัวชุดลุยหิมะ เช็กเอาต์","กระเป๋าเก็บไว้บนรถ","dress",""],
 ["08:30","เข้าอุทยาน ไปลานเล่นหิมะ Moon Bay","ซื้อตั๋วเข้าอุทยานวันที่ 2 (เช็กว่ามีตั๋ว 2 วันไหม)","car","毕棚沟 月亮湾 冰雪乐园"],
@@ -643,7 +567,7 @@ const NB=[
 ["16:30","แต่งตัว","1 ชม.","dress",""],
 ["17:30","ซอยกว้างแคบ ช่วงพลบค่ำ","ถ้าคนเบียดมาก ข้ามไปกินหม้อไฟเลย","camera","宽窄巷子 夜景"],
 ["18:45","หม้อไฟน้ำแดงเผ็ดชาแถวซอยกว้างแคบ (หม้อ 2 ช่อง)","ฝั่งน้ำใสให้น้อง","hotpot","成都 红汤火锅"],ANS]},
-{id:"d2",b:"bp",t:"Day 2 · ❄ Bipenggou เข้าอุทยาน",dt:"Tue 16 Feb",st:"ค้าง: ตีนเขา Bipenggou",s:[
+{id:"d2",b:"bp",t:"Day 2 · ❄ Bipenggou เข้าอุทยาน",dt:"Tue 16 Feb",st:"ค้าง: Chasing Mountains · Starry Wild (Senbo, Litiaolou)",s:[
 ["07:00","มื้อเช้า เช็กเอาต์ ฝากกระเป๋าใหญ่ไว้ที่โรงแรมเฉินตู 2 คืน","แบกไปแค่กระเป๋าใบเล็กสำหรับ 2 คืน · คืนที่ 4 จองโรงแรมเดิม","dress",""],
 ["07:30","ออกจากเฉินตูไป Bipenggou","~4 ชม. · เหมารถวันที่ 1 (เหมา 3 วันต่อกัน คนขับค้างด้วย)","car",""],
 ["11:30","ถึงปากทาง ซื้อตั๋ว กินมื้อกลางวันเร็ว ๆ","อุทยานปิดรับคนเข้า 15:00 · ตั๋วรวมรถบัสและรถไฟฟ้า","food",""],
@@ -651,8 +575,9 @@ const NB=[
 ["12:45","ลานเล่นหิมะ Moon Bay: Snowmobile + Snow Tubing","เล่นที่นี่ก่อนให้น้องปรับตัวกับความสูง · ราคาเป็นประมาณการ","ski","毕棚沟 月亮湾 冰雪乐园 雪地摩托"],
 ["14:15","ทะเลสาบหลงหวาง ทะเลสาบน้ำแข็ง","~2,950 ม.","lake","毕棚沟 龙王海 冬天"],
 ["15:00","ทะเลสาบผานหยาง จุดไฮไลต์ ถ่ายรูปภูเขาหิมะ","~3,676 ม. · อยู่สั้น ๆ ถ้าน้องเหนื่อยให้รอข้างล่าง","snow","毕棚沟 磐羊湖 雪景"],
-["16:30","ลงเขา เช็กอินโรงแรมแถวปากทาง (沟口)","ไม่พักในอุทยาน เพราะในอุทยานสูงราว 3,000 ม.","bed",""],
-["18:30","มื้อเย็นหม้อไฟทิเบต","บางโรงแรมมีน้ำพุร้อน","hotpot","毕棚沟 藏式火锅"]],pb:"ออกจากเฉินตูไม่เกิน 07:30 เพื่อเผื่อรถติด เพราะอุทยานปิดรับคนเข้า 15:00 · น้องขึ้นที่สูงวันแรก ให้เล่นแถว Moon Bay ก่อน แล้วค่อยขึ้นทะเลสาบผานหยาง"},
+["16:30","ลงเขา","","car",""],
+["17:00","เช็กอิน Chasing Mountains · Starry Wild | Senbo Wild Fun Resort (Litiaolou)","ห่างอุทยาน ~9 กม. (~15–20 นาที) · มีอาหารเช้า · ไม่มีสระว่ายน้ำ","bed","追山星野 森泊 毕棚沟"],
+["18:30","มื้อเย็นหม้อไฟทิเบต","ที่รีสอร์ตหรือร้านแถว Litiaolou","hotpot","毕棚沟 藏式火锅"]],pb:"ออกจากเฉินตูไม่เกิน 07:30 เพื่อเผื่อรถติด เพราะอุทยานปิดรับคนเข้า 15:00 · น้องขึ้นที่สูงวันแรก ให้เล่นแถว Moon Bay ก่อน แล้วค่อยขึ้นทะเลสาบผานหยาง"},
 {id:"d3",b:"d3",t:"Day 3 · Bipenggou → ❄ Xiling",dt:"Wed 17 Feb",st:"ค้าง: Daxuan Ruyouyuan Homestay (Xiling)",s:[
 ["07:00","มื้อเช้า เช็กเอาต์","","food",""],
 ["07:30","ออกจาก Bipenggou ไป Xiling","~5 ชม. ผ่าน Dujiangyan · เหมารถวันที่ 2 · แวะพักกลางทาง","car",""],
@@ -695,7 +620,50 @@ for(const P of [DA,DB,DC]){P[4]=fix(P[4]);P.push(D6)}}
  else if(r[1].startsWith("เช็กอิน แล้วงีบ")){r[1]="เช็กอิน Echeng Hotel แล้วงีบชดเชยไฟลต์ดึก"}
  return r})})}}
 
-const BUD={C:[["ที่พัก",4125],["ค่าเดินทาง",5525],["ค่าเข้าชม + เล่นหิมะ",3400],["เช่าชุด Luodai",1000],["ค่ากิน",4025]],A:[["ที่พัก",4625],["ค่าเดินทาง",5350],["ค่าเข้าชม",2900],["เช่าชุด Luodai",1000],["ค่ากิน",4150]],B:[["ที่พัก",3925],["ค่าเดินทาง",6475],["ค่าเข้าชม + เล่นหิมะ",3650],["เช่าชุด Luodai",1000],["ค่ากิน",4100]]};
+{const CM="Chasing Mountains · Starry Wild",INV="INVIS High-Rise Design Suites (Chunxi Road)";
+DC[0]=Object.assign({},DC[0],{st:"ค้าง: Echeng Hotel (Chunxi Road · Taikoo Li)"});
+DC.splice(1,4,
+{id:"d2",b:"bp",t:"Day 2 · ❄ Bipenggou วันกิจกรรม",dt:"Tue 16 Feb",st:"ค้าง: "+CM+" (Senbo, Litiaolou)",s:[
+["06:45","มื้อเช้าที่ Echeng เช็กเอาต์ ขนกระเป๋าทั้งหมดขึ้นรถ","รถ MPV ใส่กระเป๋าใหญ่ได้ 3–4 ใบ · หรือฝากไว้ที่ Echeng แล้วแวะรับวันที่ 17 ก่อนเข้า INVIS","dress",""],
+["07:30","ออกจากเฉินตูไป Bipenggou","~3.5–4 ชม. · เหมารถวันที่ 1 (เหมา 2 วัน คนขับค้าง 1 คืน)","car",""],
+["11:30","ถึงปากทาง ซื้อตั๋ว กินมื้อกลางวันเร็ว ๆ","อุทยานปิดรับคนเข้า 15:00 · ตั๋วผู้ใหญ่ ~¥130–140 รวมรถบัสในอุทยาน","food",""],
+["12:15","รถบัสในอุทยานไปซ่างไห่จื่อ","","car","毕棚沟 观光车"],
+["12:45","ลานเล่นหิมะ Moon Bay: Snowmobile + Snow Tubing","Snowmobile ¥100 · Snow Tubing ~¥60 · เรือกล้วยบนหิมะ / ปั้นตุ๊กตาหิมะกับน้อง · สกี (Option)","ski","毕棚沟 月亮湾 冰雪乐园 雪地摩托"],
+["16:00","ลงเขา","","car",""],
+["16:45","เช็กอิน "+CM+" | Senbo Wild Fun Resort (Litiaolou)","ห่างอุทยาน ~9 กม. · มีอาหารเช้า · ขอห้องสำหรับคนขับ","bed","追山星野 森泊 毕棚沟"],
+["18:30","มื้อเย็นหม้อไฟทิเบต","ที่รีสอร์ตหรือร้านแถว Litiaolou","hotpot","毕棚沟 藏式火锅"]],pb:"ออกจากเฉินตูไม่เกิน 07:30 เพราะอุทยานปิดรับคนเข้า 15:00 · วันแรกเล่นแถว Moon Bay ไม่ขึ้นสูง ให้น้องปรับตัวกับความสูงก่อน"},
+{id:"d3",b:"d2",t:"Day 3 · ❄ Bipenggou ถ่ายรูป → Dujiangyan → เฉินตู",dt:"Wed 17 Feb",st:"ค้าง: "+INV,s:[
+["07:15","มื้อเช้าที่รีสอร์ต เช็กเอาต์","ถ้าห้องอาหารเปิดช้า ขอเป็นกล่องอาหารเช้า","food",""],
+["08:00","เข้าอุทยานอีกรอบ ขึ้นรถบัส","ถามที่ช่องขายตั๋วว่ามีตั๋ว 2 วันไหม ถ้าไม่มีต้องซื้อใหม่","car",""],
+["08:45","ทะเลสาบหลงหวาง ทะเลสาบน้ำแข็ง + น้ำตกไป๋หลง","เช้าแสงสวย คนน้อย","lake","毕棚沟 龙王海 冬天"],
+["10:00","ทะเลสาบผานหยาง จุดไฮไลต์ ภูเขาหิมะ","~3,676 ม. · นั่งรถกอล์ฟไฟฟ้าไปจนสุดทาง +~¥60 · อยู่สั้น ๆ","snow","毕棚沟 磐羊湖 雪景"],
+["11:30","มื้อกลางวันที่ซ่างไห่จื่อ แล้วลงเขา","","food",""],
+["12:30","ขับไป Dujiangyan","~2.5 ชม. · เหมารถวันที่ 2","car",""],
+["15:30","Dujiangyan: ปากปลา Yuzui, สะพานแขวน Anlan","ตั๋ว 80 CNY · เข้าก่อน ~17:00","river","Dujiangyan Irrigation System Anlan Bridge"],
+["18:00","มื้อเย็นริมแม่น้ำ เมืองเก่า Guanxian","ปลาน้ำเย็นหม่าล่า","food","都江堰 冷水鱼"],
+["19:00","ไฟสะพาน Nanqiao ยามค่ำ","เช็กเวลาเปิดไฟอีกทีใกล้วันเดินทาง","bridge","都江堰 南桥 夜景"],
+["19:45","กลับเฉินตู","~1–1.5 ชม. · จบเหมารถ","car",""],
+["21:00","เช็กอิน "+INV,"พัก 3 คืน (17–20 ก.พ.)","bed","INVIS 春熙路"]],pb:"วันนี้ยาวที่สุด ถ้าน้องเหนื่อยให้ข้าม Dujiangyan แล้วแวะแค่ไฟสะพาน Nanqiao กับมื้อเย็น"},
+{id:"d4",b:"d1",t:"Day 4 · เฉินตูสบาย ๆ: วัดเหวินซู + ซอยกว้างแคบ",dt:"Thu 18 Feb",st:"ค้าง: "+INV,s:[
+["09:30","ตื่นสาย มื้อเช้า","พักหลังจาก 2 วันบนเขา","food",""],
+["10:45","Didi ไปวัดเหวินซู","~15 นาที · เข้าฟรี · จิบชาในวัด","temple","Wenshu Monastery Chengdu"],
+["12:00","ซอยกว้างแคบ เดินเล่น กินมื้อกลางวัน","ไก่ราดน้ำมันพริก · บะหมี่ตันตัน","camera","宽窄巷子"],
+["14:00","กลับโรงแรม งีบ","","bed",""],
+["17:00","แต่งตัว","1 ชม.","dress",""],
+["18:00","ชวนชวน หรือหม้อไฟร้านดัง","","hotpot","成都 串串香"],
+["19:30","เดินเล่น Chunxi Road + Taikoo Li ตอนกลางคืน","ใกล้โรงแรม","mall","成都太古里 夜景"]]},
+{id:"d5",b:"d5",t:"Day 5 · สวนประชาชน → Luodai",dt:"Fri 19 Feb",st:"ค้าง: "+INV,s:[
+["09:30","ตื่นสาย มื้อเช้า","","food",""],
+["10:30","สวนประชาชน (People's Park) จิบชาร้าน Heming","ดูคนท้องถิ่นเต้นรำ ร้องเพลง · Didi ~10 นาที","camera","人民公园 鹤鸣茶社"],
+["12:30","มื้อกลางวันแถว Chunxi","","food",""],
+["13:30","Didi 6 ที่นั่งไป Luodai","~1 ชม. · ไม่ต้องขนกระเป๋า","car",""],
+["14:30","เช่าชุดโบราณ Luodai แต่งหน้า ทำผม","จองคิวรอบบ่ายผ่าน Dianping/Meituan","dress","洛带古镇 汉服"],
+["15:30","ถ่ายรูปบ้านดิน Hakka","แสงเย็นสวยสุด 17:00–18:00","camera","洛带古镇 客家土楼"],
+["17:45","มื้อเย็นอาหาร Hakka","","food",""],
+["18:45","Didi กลับโรงแรม","~1 ชม.","car",""],
+["20:00","ถึงโรงแรม จัดกระเป๋า","พรุ่งนี้เช็กเอาต์ 10:30","bed",""]]});}
+
+const BUD={C:[["ที่พัก",4730],["ค่าเดินทาง",5175],["ค่าเข้าชม + เล่นหิมะ",3000],["เช่าชุด Luodai",1000],["ค่ากิน",4150]],A:[["ที่พัก",4625],["ค่าเดินทาง",5350],["ค่าเข้าชม",2900],["เช่าชุด Luodai",1000],["ค่ากิน",4150]],B:[["ที่พัก",3925],["ค่าเดินทาง",6475],["ค่าเข้าชม + เล่นหิมะ",3650],["เช่าชุด Luodai",1000],["ค่ากิน",4100]]};
 const renderRows=B=>{const mx=Math.max(...B.map(b=>b[1]));
 document.getElementById("rows").innerHTML=B.map((b,i)=>`<div class="row"><span>${b[0]}</span><span class="bar"><i style="width:${(b[1]/mx*100).toFixed(1)}%;animation-delay:${.2+i*.12}s"></i></span><span class="v">${b[1].toLocaleString("en-US")} ฿</span></div>`).join("")};
 
@@ -761,37 +729,34 @@ OPTION,ที่พัก,Extra night 14 Feb (1 room),350,4,88,438,Optional
 OPTION,สกี Xiling,Ski 2h + suit + 1h coach,600,1,600,3000,Estimate
 OPTION,ค่าเข้าชม,Riyueping cable car,98,1,98,490,Optional`;
 const EXC=`Day,Category,Item,CNY_Group,Pax,CNY_per_person,THB_per_person,Note
-0,ตั๋วเครื่องบิน,BKK-TFU 3U3938 / TFU-BKK MU5035,-,1,-,13183,Per person - confirm new fare
+0,ตั๋วเครื่องบิน,BKK-TFU 3U3938 / TFU-BKK MU5035,-,1,-,13183,Per person
 1,ค่าเดินทาง,TFU to Hotel (Didi 2 cars),300,4,75,375,
 1,ค่าเดินทาง,Didi in city,60,4,15,75,
 1,ค่ากิน,Breakfast + Lunch + Hotpot,720,4,180,900,
-1,ที่พัก,Chengdu Hotel N1 (2 rooms ~CNY350),700,4,175,875,
-2,ค่าเดินทาง,MPV charter 3 days Chengdu-Dujiangyan-Bipenggou-Chengdu,3300,4,825,4125,Incl. driver lodging 2 nights - confirm
-2,ค่าเข้าชม,Dujiangyan ticket + shuttle,400,4,100,500,
-2,ค่ากิน,Lunch Guanxian + Tibetan hotpot,680,4,170,850,
-2,ที่พัก,Bipenggou gate hotel N2 (2 rooms),600,4,150,750,
-3,ค่าเข้าชม,Bipenggou ticket day 1 incl. bus + electric cart,760,4,190,950,
-3,ค่ากิน,Breakfast + Lunch + Dinner,640,4,160,800,
-3,ที่พัก,Bipenggou gate hotel N3 (2 rooms),600,4,150,750,
-4,ค่าเข้าชม,Bipenggou ticket day 2,760,4,190,950,Check for 2-day ticket
-4,กิจกรรมหิมะ,Snowmobile + Snow Tubing,800,4,200,1000,Estimate
-4,ค่ากิน,Breakfast + Lunch + Chuanchuan,640,4,160,800,
-4,ที่พัก,Chengdu Hotel N4 (2 rooms ~CNY350),700,4,175,875,
-5,ค่าเดินทาง,Didi to Wenshu / Kuanzhai and back,60,4,15,75,
+1,ที่พัก,Echeng Hotel N1 (2 rooms THB 3084.80),617,4,154,771,Booked
+2,ค่าเดินทาง,MPV charter 2 days Chengdu-Bipenggou-Dujiangyan-Chengdu,3000,4,750,3750,Incl. driver lodging 1 night - confirm
+2,ค่าเข้าชม,Bipenggou ticket day 1 incl. park bus,560,4,140,700,
+2,กิจกรรมหิมะ,Snowmobile CNY100 + Snow Tubing ~CNY60,640,4,160,800,Tubing estimate
+2,ค่ากิน,Breakfast + Lunch + Tibetan hotpot,680,4,170,850,
+2,ที่พัก,Chasing Mountains Starry Wild N2 (THB 6748.05),1350,4,337,1687,Booked
+3,ค่าเข้าชม,Bipenggou ticket day 2 + electric cart to the end,800,4,200,1000,Ticket CNY140 + cart CNY60 - check for 2-day ticket
+3,ค่าเข้าชม,Dujiangyan ticket + shuttle,400,4,100,500,
+3,ค่ากิน,Breakfast + Lunch + Dinner Guanxian,680,4,170,850,
+3,ที่พัก,INVIS Suites N3-N5 (3 nights THB 9089.30),1818,4,454,2272,Booked
+4,ค่าเดินทาง,Didi Wenshu / Kuanzhai and back,80,4,20,100,
+4,ค่ากิน,Breakfast + Lunch + Chuanchuan,680,4,170,850,
 5,ค่าเดินทาง,Didi 6-seater Chengdu-Luodai round trip,300,4,75,375,
 5,กิจกรรม,Costume + makeup,800,4,200,1000,
-5,ค่ากิน,Breakfast + Lunch + Hakka dinner,540,4,135,675,
-5,ที่พัก,Chengdu Hotel N5 (2 rooms ~CNY350),700,4,175,875,
+5,ค่ากิน,Breakfast + Lunch + Hakka dinner,560,4,140,700,
 6,ค่าเดินทาง,Hotel to TFU (Didi 6-seater or 2 cars),248,4,62,310,
 -,ค่าเดินทาง,Metro/Didi in city (6 days),152,4,38,190,
-OPTION,ที่พัก,Extra night 14 Feb (1 room),350,4,88,438,Optional
 OPTION,สกี Bipenggou,Ski at Moon Bay snow park,0,1,0,0,Check price on site`;
 let PLAN="A";
 const PD={A:DA,B:DB,C:DC},PE={A:EXA,B:EXB,C:EXC};
 const setPlan=(p,save)=>{PLAN=["A","B","C"].includes(p)?p:"A";document.body.dataset.plan=PLAN;for(const b of document.querySelectorAll(".pbtn"))b.setAttribute("aria-pressed",String(b.dataset.set===PLAN));renderDays(PD[PLAN]);renderRows(BUD[PLAN]);if(save){try{localStorage.setItem("trip-plan",PLAN)}catch(e){}}};
 for(const b of document.querySelectorAll(".pbtn"))b.addEventListener("click",()=>setPlan(b.dataset.set,true));
-let init="A";try{init=localStorage.getItem("trip-plan")||"A"}catch(e){}
-if(location.hash==="#plan-b")init="B";if(location.hash==="#plan-c")init="C";if(location.hash==="#plan-a")init="A";
+let init="C";
+
 setPlan(init,false);
 const msg=document.getElementById("msg");
 const cp=(txt,name)=>{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="คัดลอก"+name+"แล้ว วางใน Google Sheet ได้เลย"},()=>{msg.textContent="คัดลอกไม่ได้ในหน้านี้ ลองเปิดหน้าเว็บในเบราว์เซอร์แล้วกดอีกครั้ง"})};
